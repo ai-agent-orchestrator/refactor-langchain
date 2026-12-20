@@ -17,9 +17,9 @@ button{font:inherit;cursor:pointer;border:1px solid #587188;border-radius:8px;ba
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.hero-actions,.mode-buttons,select{display:none}.table-wrap{overflow:visible}table{min-width:0}.pipeline,.note,.example,.search-demo{break-inside:avoid}}
 </style></head>
-<body><header class="top"><strong>LEGAL INTAKE / BASIC AI DESIGN</strong><a href="study-guide.html">기존 공부자료</a><a href="rag-basic-dark-tablet.html">기본 개발안 · 공부 문서</a><a href="claude-rag-review-dark-tablet.html">Claude 전달 요청서</a></header>
+<body><header class="top"><strong>LEGAL INTAKE / BASIC AI DESIGN</strong><a href="study-guide.html">기존 공부자료</a><a href="rag-basic-dark-tablet.html">기본 개발안 · 공부 문서</a></header>
 <div class="layout"><details class="toc" open><summary>목차 · 5개 주제</summary><nav aria-label="문서 목차"><a href="#chapter-1">1. 현재 코드와 새 설계의 경계</a><a href="#chapter-2">2. 전체 구조 · 부품과 연결</a><a href="#chapter-3">3. 파일과 인터페이스 계약</a><a href="#chapter-4">4. 모델·저장소·관찰의 결정과 미확정 사항</a><a href="#chapter-5">5. 완료 조건과 개발 착수 gate</a></nav></details><article>
-<section class="hero"><span class="eyebrow">DARK TABLET · 2026.11.06 · DESIGN REVIEW</span><h1>개발 전, 연결 구조부터 확인하기</h1><p>합성 안내문 10개에서 시작하는 기본 개발안</p><div class="chips"><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">LangSmith</span><span class="chip">RAG</span><span class="chip">임베딩</span><span class="chip">벡터 RAG</span><span class="chip">memvid</span></div><span class="status">Claude 검수 전 초안 · 검색 기능 미구현</span><div class="hero-actions"><a href="rag-basic-dark-tablet.html">기본 개발안 · 공부 문서</a><a href="claude-rag-review-dark-tablet.html">Claude 전달 요청서</a><a href="RAG_ARCHITECTURE_REVIEW.md">Markdown 원문</a></div></section>
+<section class="hero"><span class="eyebrow">DARK TABLET · 2026.11.06 · DESIGN REVIEW</span><h1>개발 전, 연결 구조부터 확인하기</h1><p>합성 안내문 10개에서 시작하는 기본 개발안</p><div class="chips"><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">LangSmith</span><span class="chip">RAG</span><span class="chip">임베딩</span><span class="chip">벡터 RAG</span><span class="chip">memvid</span></div><span class="status">Claude 검수 전 초안 · 검색 기능 미구현</span><div class="hero-actions"><a href="rag-basic-dark-tablet.html">기본 개발안 · 공부 문서</a><a href="RAG_ARCHITECTURE_REVIEW.md">Markdown 원문</a></div></section>
 <p class="doc-title">개발 전 구조 설계안 · 작은 근거 기반 안내 서비스</p>
 <p>2026-11-06 · <strong>검토용 v0.1 / Claude 검수 대기 / 검색 기능 구현 착수 전</strong></p>
 <p>목표는 합성 안내문 10개로 “검색 → 근거 분기 → 구조화 안내 → 검증”을 완성하는 것이다.
@@ -360,7 +360,7 @@ E5의 512토큰 상한에 맞춰 300토큰/40토큰 overlap을 실험 시작값�
 <li>대표님이 최종안을 확정한 뒤 B01부터 작은 단위로 구현한다. 검수 전에는 새 검색 구현을 시작하지 않는다.</li>
 </ol>
 <p>현재 gate는 <strong>1번 전달 준비 완료 / Claude 검수 대기</strong>다.
-<a href="claude-rag-review-dark-tablet.html">복사할 Claude 검수 요청서</a> · <a href="rag-basic-dark-tablet.html">공부 문서</a>.</p>
+<a href="rag-basic-dark-tablet.html">공부 문서</a>.</p>
 <footer class="bottom">설계 검수 → 지적 반영 → 최종안 확정 → 단계별 구현<br>화면의 검색 비교는 고정 학습 예시이며 실제 검색 점수가 아닙니다.</footer></article></div><script>
 (() => {
   const query=document.getElementById('demo-query');

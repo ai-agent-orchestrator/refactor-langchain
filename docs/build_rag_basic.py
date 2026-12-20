@@ -9,7 +9,6 @@ ROOT = Path(__file__).resolve().parent
 PAGES = {
     "RAG_BASIC_DESIGN.md": ("rag-basic-dark-tablet.html", "기본 개발안 · 공부 문서", "한 예제로 배우는 검색과 생성"),
     "RAG_ARCHITECTURE_REVIEW.md": ("rag-architecture-dark-tablet.html", "개발 전 구조 설계", "개발 전, 연결 구조부터 확인하기"),
-    "CLAUDE_RAG_DESIGN_REVIEW.md": ("claude-rag-review-dark-tablet.html", "Claude 전달 요청서", "검수한 뒤 최종안으로 개발하기"),
 }
 md = MarkdownIt("commonmark", {"html": True}).enable("table")
 base = (ROOT / "study-guide.html").read_text(encoding="utf-8")

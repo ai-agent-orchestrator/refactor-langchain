@@ -162,7 +162,7 @@ uv run pytest -q -m "not nemo"
 | 실행 환경 | `rag-runtime/` |
 | 스크립트 | `scripts/` 중 E5·memvid·검색 평가 관련 파일 |
 | 자료·시험 | `fixtures/rag/`, `tests/rag/`, `tests/test_rag_b03_b05.py` |
-| 문서 | `docs/RAG_*.md`, `docs/CLAUDE_RAG_DESIGN_REVIEW.md`, `docs/EMBEDDING_RETRIEVAL_STUDY.md`, `docs/evidence/` |
+| 문서 | `docs/RAG_*.md`, `docs/EMBEDDING_RETRIEVAL_STUDY.md`, `docs/evidence/` |
 
 이전이 끝나기 전까지 위 파일은 저장소에 남아 있지만 **이 저장소의 완료 기준에 포함하지 않습니다.** 이전 후 리서치 저장소에서 필요하면 보안 action을 재사용 모듈로 연결합니다.
 

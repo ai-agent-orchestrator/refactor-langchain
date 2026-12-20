@@ -17,9 +17,9 @@ button{font:inherit;cursor:pointer;border:1px solid #587188;border-radius:8px;ba
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.hero-actions,.mode-buttons,select{display:none}.table-wrap{overflow:visible}table{min-width:0}.pipeline,.note,.example,.search-demo{break-inside:avoid}}
 </style></head>
-<body><header class="top"><strong>LEGAL INTAKE / BASIC AI DESIGN</strong><a href="study-guide.html">기존 공부자료</a><a href="rag-architecture-dark-tablet.html">개발 전 구조 설계</a><a href="claude-rag-review-dark-tablet.html">Claude 전달 요청서</a></header>
+<body><header class="top"><strong>LEGAL INTAKE / BASIC AI DESIGN</strong><a href="study-guide.html">기존 공부자료</a><a href="rag-architecture-dark-tablet.html">개발 전 구조 설계</a></header>
 <div class="layout"><details class="toc" open><summary>목차 · 15개 주제</summary><nav aria-label="문서 목차"><a href="#chapter-1">1. 일곱 가지를 한 문장씩</a><a href="#chapter-2">2. LangChain · LangGraph · LangSmith는 무엇이 다른가</a><a href="#chapter-3">3. 첫 번째 사용 사례</a><a href="#chapter-4">4. 적재와 질문 응답은 두 흐름이다</a><a href="#chapter-5">5. 키워드 검색과 벡터 검색 비교하기</a><a href="#chapter-6">6. 임베딩 선택 · Llama 생성과 E5 검색</a><a href="#chapter-7">7. memvid와 retriever의 연결</a><a href="#chapter-8">8. LangGraph는 작은 분기 하나부터</a><a href="#chapter-9">9. LangChain · 메시지·LCEL·구조화 출력</a><a href="#chapter-10">10. LangSmith는 추적과 평가로 반드시 사용한다</a><a href="#chapter-11">11. 보안 action 9개와 연결하기</a><a href="#chapter-12">12. 개발 순서와 예정 파일</a><a href="#chapter-13">13. 앱 API는 최대 11개</a><a href="#chapter-14">14. 공부할 때 스스로 설명해 보기</a><a href="#chapter-15">15. 공식 근거와 현재 구현 기록</a></nav></details><article>
-<section class="hero"><span class="eyebrow">DARK TABLET · 2026.11.06 · DESIGN REVIEW</span><h1>한 예제로 배우는 검색과 생성</h1><p>합성 안내문 10개에서 시작하는 기본 개발안</p><div class="chips"><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">LangSmith</span><span class="chip">RAG</span><span class="chip">임베딩</span><span class="chip">벡터 RAG</span><span class="chip">memvid</span></div><span class="status">Claude 검수 전 초안 · 검색 기능 미구현</span><div class="hero-actions"><a href="rag-architecture-dark-tablet.html">개발 전 구조 설계</a><a href="claude-rag-review-dark-tablet.html">Claude 전달 요청서</a><a href="RAG_BASIC_DESIGN.md">Markdown 원문</a></div></section>
+<section class="hero"><span class="eyebrow">DARK TABLET · 2026.11.06 · DESIGN REVIEW</span><h1>한 예제로 배우는 검색과 생성</h1><p>합성 안내문 10개에서 시작하는 기본 개발안</p><div class="chips"><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">LangSmith</span><span class="chip">RAG</span><span class="chip">임베딩</span><span class="chip">벡터 RAG</span><span class="chip">memvid</span></div><span class="status">Claude 검수 전 초안 · 검색 기능 미구현</span><div class="hero-actions"><a href="rag-architecture-dark-tablet.html">개발 전 구조 설계</a><a href="RAG_BASIC_DESIGN.md">Markdown 원문</a></div></section>
 <p class="doc-title">근거를 찾고, 흐름을 연결하고, 결과를 확인하기</p>
 <p>2026-11-06 · <strong>Claude 검수 전 기본 설계 초안 / 아래 검색 기능은 아직 미구현</strong></p>
 <p>LangChain·LangGraph·LangSmith·RAG·임베딩·벡터 RAG·memvid를 모두 개발 범위에 포함한다.
@@ -27,7 +27,7 @@ button{font:inherit;cursor:pointer;border:1px solid #587188;border-radius:8px;ba
 큰 시스템부터 만들지 않고 같은 작은 예제를 일곱 개념으로 끝까지 이해한다.</p>
 <div class="note"><strong>현재와 앞으로를 구분합니다.</strong><p>현재 개발 브랜치에는 기존 API 3개와 L01/L02 문맥·세션 위험 코드가 있으며 실제 NeMo를 포함한 95개 테스트를 통과했다. 이 문서의 LangChain·LangGraph·LangSmith·임베딩·memvid 검색은 앞으로 만들 설계다. 이 화면의 비교 체험은 고정된 학습 예시이며 실제 모델이나 검색기를 실행하지 않는다.</p></div>
 <p>먼저 <a href="rag-architecture-dark-tablet.html">개발 전 구조 설계안</a>을 Claude에게 검수한다.
-<a href="claude-rag-review-dark-tablet.html">Claude 전달 요청서</a>의 형식으로 피드백을 받고,
+검수 피드백을 받고,
 지적 사항을 반영한 최종 개발안이 확정된 뒤 구현한다. 이 문서만으로 구현 착수를 승인한 상태는 아니다.</p>
 <h2 id="chapter-1">1. 일곱 가지를 한 문장씩</h2>
 <div class="table-wrap" tabindex="0" aria-label="좌우로 스크롤할 수 있는 표"><table>
@@ -595,7 +595,7 @@ Llama의 정확한 모델 ID·정밀도·실행 서버는 하드웨어와 운영
 <li><a href="SECURITY_MIGRATION_PLAN.md">전체 보안 이전 목표</a></li>
 <li><a href="LEGAL_MARKETING_BOARD.md">법률 마케팅 게시판 목표</a></li>
 <li><a href="rag-architecture-dark-tablet.html">개발 전 구조 설계안</a></li>
-<li><a href="claude-rag-review-dark-tablet.html">Claude 검수 요청서</a></li>
+
 </ul>
 <footer class="bottom">설계 검수 → 지적 반영 → 최종안 확정 → 단계별 구현<br>화면의 검색 비교는 고정 학습 예시이며 실제 검색 점수가 아닙니다.</footer></article></div><script>
 (() => {

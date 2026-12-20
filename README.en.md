@@ -134,7 +134,7 @@ Candidates to move (re-verify paths at move time):
 | Runtime | `rag-runtime/` |
 | Scripts | E5/memvid/retrieval-evaluation files under `scripts/` |
 | Data and tests | `fixtures/rag/`, `tests/rag/`, `tests/test_rag_b03_b05.py` |
-| Docs | `docs/RAG_*.md`, `docs/CLAUDE_RAG_DESIGN_REVIEW.md`, `docs/EMBEDDING_RETRIEVAL_STUDY.md`, `docs/evidence/` |
+| Docs | `docs/RAG_*.md`, `docs/EMBEDDING_RETRIEVAL_STUDY.md`, `docs/evidence/` |
 
 Until the move is complete these files remain in the repository but **are not part of this repository's completion criteria.** Afterwards the research repo can reuse the security actions as a shared module if needed.
 
