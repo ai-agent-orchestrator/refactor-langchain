@@ -239,7 +239,7 @@ LangSmith: 각 단계의 추적·합성 dataset 평가, 전송 전 기록 정보
 </table></div>
 <p>이전 상세 설계의 21개는 과거 후보 목록입니다. 게시글 수정·삭제·독립 Chat/SSE·단독 guardrail API를 여기에 더하지 않습니다. 동기 비교는 별도 학습 앱에서 진행합니다.</p>
 <h2 id="section-7">7. 진행 순서와 최소 학습 요구사항</h2>
-<p>개발은 <strong>설계 검수 → 필수 보안 경계 → 문서 적재 → E5·memvid → LangChain·Llama → LangGraph → LangSmith 평가 → guidance 연결</strong> 순서입니다. <a href="RAG_ARCHITECTURE_REVIEW.md">구조 설계</a>와 <a href="CLAUDE_RAG_DESIGN_REVIEW.md">Claude 검수 요청</a>을 기준으로 최종안을 확정합니다.</p>
+<p>개발은 <strong>설계 검수 → 필수 보안 경계 → 문서 적재 → E5·memvid → LangChain·Llama → LangGraph → LangSmith 평가 → guidance 연결</strong> 순서입니다. <a href="RAG_ARCHITECTURE_REVIEW.md">구조 설계</a>를 기준으로 최종안을 확정합니다.</p>
 <p>기초 리뷰·답글 예제는 다음 순서만 유지합니다.</p>
 <ol>
 <li><strong>프로젝트:</strong> 빈 폴더의 <code>uv init</code> → <code>uv add &quot;fastapi[standard]&quot;</code> → 패키지 폴더 → <code>pyproject.toml</code>의 <code>entrypoint = &quot;app.main:app&quot;</code> 설정.</li>
@@ -266,7 +266,7 @@ uv run pytest -q -m &quot;not nemo&quot;
 <li><a href="LEGAL_INTAKE_RAG_DESIGN_DARK_TABLET.pdf">30쪽 태블릿 다크 모드 공부 PDF</a></li>
 <li><a href="rag-basic-dark-tablet.html">다크 태블릿 기본안</a> · <a href="RAG_BASIC_DESIGN.md">Markdown</a></li>
 <li><a href="rag-architecture-dark-tablet.html">개발 전 구조 설계</a> · <a href="RAG_ARCHITECTURE_REVIEW.md">Markdown</a></li>
-<li><a href="claude-rag-review-dark-tablet.html">Claude 검수 요청서</a> · <a href="CLAUDE_RAG_DESIGN_REVIEW.md">Markdown</a></li>
+
 <li><a href="SECURITY_MIGRATION_PLAN.md">전체 보안 이전 목표</a> · <a href="LEGAL_MARKETING_BOARD.md">마케팅 게시판 계약</a></li>
 </ul>
 <p>HTML은 내려받아 브라우저에서 엽니다. GitHub에서 바로 읽으려면 Markdown이나 PDF를 이용합니다. 현재 단계는 검수용 초안이며 Claude 검수를 이미 받았다는 뜻은 아닙니다.</p>

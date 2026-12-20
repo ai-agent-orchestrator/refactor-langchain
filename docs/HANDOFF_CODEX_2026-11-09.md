@@ -33,7 +33,7 @@
 
 - 필수 범위: 접수·안내 Python action + 보안 action 9개 + 법률 마케팅 강화.
 - 옛 RAG 절을 README에서 삭제하고, 7절 "RAG·검색 기능 분리"에 이전 후보 경로를 적었습니다.
-- 이전 후보: `app/rag/`, `rag-runtime/`, RAG 관련 `scripts/`(E5·memvid·검색 평가), `fixtures/rag/`, `tests/rag/`, `tests/test_rag_b03_b05.py`, `docs/RAG_*.md`, `docs/CLAUDE_RAG_DESIGN_REVIEW.md`, `docs/EMBEDDING_RETRIEVAL_STUDY.md`, `docs/evidence/`.
+- 이전 후보: `app/rag/`, `rag-runtime/`, RAG 관련 `scripts/`(E5·memvid·검색 평가), `fixtures/rag/`, `tests/rag/`, `tests/test_rag_b03_b05.py`, `docs/RAG_*.md`, `docs/EMBEDDING_RETRIEVAL_STUDY.md`, `docs/evidence/`.
 - `app/rag` 바깥 앱 코드는 `app.rag`를 import하지 않는 것으로 확인했습니다. 삭제 전에 한 번 더 검색하세요. `tests/conftest.py`의 `rag_memvid`, `rag_lc` 마커도 함께 정리합니다.
 - **이전은 복사 → 연구 저장소에서 검증 → 이 저장소에서 제거** 순서입니다. `uv run pytest -q -m "not nemo"`가 전후 모두 통과해야 합니다.
 

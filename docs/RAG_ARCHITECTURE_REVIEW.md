@@ -166,4 +166,4 @@ memvid의 lexical/vector 검색과 저장 형식은 실제 SDK 통합 검수 항
 5. 대표님이 최종안을 확정한 뒤 B01부터 작은 단위로 구현한다. 검수 전에는 새 검색 구현을 시작하지 않는다.
 
 현재 gate는 **1번 전달 준비 완료 / Claude 검수 대기**다.
-[복사할 Claude 검수 요청서](CLAUDE_RAG_DESIGN_REVIEW.md) · [공부 문서](RAG_BASIC_DESIGN.md).
+[공부 문서](RAG_BASIC_DESIGN.md).

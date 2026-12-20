@@ -1,6 +1,6 @@
 # 처음부터 이해하는 Legal Intake 비동기 FastAPI
 
-> **추가 공부 자료:** [LangChain·LangGraph·LangSmith·RAG 기본안](rag-basic-dark-tablet.html) · [개발 전 구조 설계](rag-architecture-dark-tablet.html) · [Claude 검수 요청서](claude-rag-review-dark-tablet.html).
+> **추가 공부 자료:** [LangChain·LangGraph·LangSmith·RAG 기본안](rag-basic-dark-tablet.html) · [개발 전 구조 설계](rag-architecture-dark-tablet.html).
 
 비전공자를 위한 공부용 설명자료 · 2026-11-04
 

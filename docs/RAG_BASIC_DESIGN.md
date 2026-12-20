@@ -9,7 +9,7 @@ LangChain·LangGraph·LangSmith·RAG·임베딩·벡터 RAG·memvid를 모두 �
 <div class="note"><strong>현재와 앞으로를 구분합니다.</strong><p>현재 개발 브랜치에는 기존 API 3개와 L01/L02 문맥·세션 위험 코드가 있으며 실제 NeMo를 포함한 95개 테스트를 통과했다. 이 문서의 LangChain·LangGraph·LangSmith·임베딩·memvid 검색은 앞으로 만들 설계다. 이 화면의 비교 체험은 고정된 학습 예시이며 실제 모델이나 검색기를 실행하지 않는다.</p></div>
 
 먼저 [개발 전 구조 설계안](RAG_ARCHITECTURE_REVIEW.md)을 Claude에게 검수한다.
-[Claude 전달 요청서](CLAUDE_RAG_DESIGN_REVIEW.md)의 형식으로 피드백을 받고,
+검수 피드백을 받고,
 지적 사항을 반영한 최종 개발안이 확정된 뒤 구현한다. 이 문서만으로 구현 착수를 승인한 상태는 아니다.
 
 ## 1. 일곱 가지를 한 문장씩
@@ -356,4 +356,3 @@ Llama의 정확한 모델 ID·정밀도·실행 서버는 하드웨어와 운영
 - [전체 보안 이전 목표](SECURITY_MIGRATION_PLAN.md)
 - [법률 마케팅 게시판 목표](LEGAL_MARKETING_BOARD.md)
 - [개발 전 구조 설계안](RAG_ARCHITECTURE_REVIEW.md)
-- [Claude 검수 요청서](CLAUDE_RAG_DESIGN_REVIEW.md)
