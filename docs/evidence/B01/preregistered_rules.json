@@ -12,7 +12,7 @@
   "randomBaseline": {"probability": 0.3, "assumptions": "10 docs, exactly one relevant doc, uniformly sampled 3 distinct docs"},
   "confusablePairs": [["G01", "G02"], ["G03", "G04"], ["G07", "G08"]],
   "chunking": {"maxTotalTokens": 300, "targetOverlapTokens": 40, "boundary": "prefer paragraphs, preserve title on each chunk"},
-  "futureRetrievedPolicy": "check_retrieved_material(chunk), profile retrieved; exclude and audit BLOCK chunks only; no record_risk_event; all excluded -> EMPTY; connection B03+",
+  "futureRetrievedPolicy": "check_retrieved_material(chunk), profile retrieved; exclude and audit BLOCK chunks only; all excluded -> EMPTY; connection B03+",
   "e5Execution": {"device": "cpu", "maxBatchSize": 2, "retryBatchSize": 1, "encodeWallTimeoutSeconds": 180, "torchThreads": 4, "processTerminationOnTimeout": true},
   "legalAdvice": false,
   "operationalData": false

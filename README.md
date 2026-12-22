@@ -27,7 +27,7 @@ uv run uvicorn app.main:app --port 8011
 
 # Legal Intake FastAPI Lab
 
-FastAPI 기반 상담 준비 안내와 법률 마케팅 도구를 만드는 공개 프로젝트입니다. 이 저장소의 **필수 개발 범위는 기존 접수·안내 Python action, 보안 action 9개, 법률 마케팅 강화**입니다. 앱 API는 기존 MVP를 포함해 **최대 11개**로 제한합니다.
+FastAPI 기반 상담 준비 안내와 법률 마케팅 도구를 만드는 공개 프로젝트입니다. 이 저장소의 **필수 개발 범위는 기존 접수·안내 Python action, 기본 보안 검사, 법률 마케팅 강화**입니다. 앱 API는 기존 MVP를 포함해 **최대 11개**로 제한합니다.
 
 LangChain·LangGraph·LangSmith·RAG·임베딩·벡터 검색·memvid는 이 저장소의 필수 범위가 아니며, **리서치 multi-agent 검색 도구 저장소에서 따로 완성**합니다. ([7. RAG·검색 기능 분리](#7-rag검색-기능-분리))
 
@@ -38,7 +38,7 @@ LangChain·LangGraph·LangSmith·RAG·임베딩·벡터 검색·memvid는 이 �
 | 구분 | 포함 | 제외 (리서치 저장소로 이동) |
 |---|---|---|
 | 접수·안내 | 접수 등록·조회, 저장된 사실 기반 비동기 안내 | 검색 근거 기반 안내 생성 |
-| 보안 | 보안 action 9개 전체와 서비스의 용량·예산·정산 관리 | RAG 자료 검사·근거 판정 |
+| 보안 | 입력·출력 정책, 개인정보 마스킹과 서비스의 용량·예산·정산 관리 | RAG 자료 검사·근거 판정 |
 | 마케팅 | 게시글·후기, M01 요약, M02 답변 초안, `check_marketing_response` | 검색 결과를 활용한 마케팅 초안 |
 | 검색·생성 | 기존 OpenAI 비동기 어댑터와 fake client | LangChain·LangGraph·LangSmith·E5·memvid·Llama |
 
@@ -49,15 +49,15 @@ LangChain·LangGraph·LangSmith·RAG·임베딩·벡터 검색·memvid는 이 �
 | 구분 | 상태 |
 |---|---|
 | 루트 MVP | 동기 접수 등록·조회 + 비동기 안내 3개 API 구현. 기존 테스트 23개 |
-| 선별 기반 `4fcc698` | 결정 DTO·불변 문맥·용량 관리자·예산 장부·위험 저장소 |
-| L01 NeMo 래퍼 / L02 문맥·세션 위험 | 보안 입력 action 기반 구현. 실제 NeMo 시험은 별도 환경으로 구분 ([구현 기록](docs/L01_L02_IMPLEMENTATION.md)) |
-| 보안 action 9개 | 2026-11-09 `feat/marketing-actions`: 9개 구현·연결. 독립 마케팅 코어·얇은 어댑터 추가. [현황·시험·제한](docs/MARKETING_IMPLEMENTATION_2026-11-09.md) |
+| 선별 기반 `4fcc698` | 결정 DTO·불변 문맥·용량 관리자·예산 장부 |
+| L01 NeMo 래퍼 / L02 요청 문맥 | 보안 입력 action 기반 구현. 실제 NeMo 시험은 별도 환경으로 구분 |
+| 보안 action | 2026-11-09 `feat/marketing-actions`: 구현·연결. 독립 마케팅 코어·얇은 어댑터 추가. [현황·시험·제한](docs/MARKETING_IMPLEMENTATION_2026-11-09.md) |
 | 법률 마케팅 게시판·M01/M02 | 11개 API 전체 앱에 연결. 검토·마스킹한 초안만 반환하고 M02는 안전 초안만 저장. 자동 외부 게시 없음 |
 | RAG·검색 코드 | 저장소에 남아 있으나 이 저장소의 범위 밖. 리서치 저장소로 이전 예정 |
 
 접수는 정의한 전화·이메일·주민번호 패턴을 **저장 전에** 가립니다. 안내는 저장값을 재검사·마스킹한 뒤 공급자에 보내고, 전체 출력 검사·최종 마스킹·문맥 검증 뒤 반환합니다. 등록의 정책 차단은 HTTP 200 + `blocked=true`이며 저장하지 않습니다. 등록·안내 모두 선택적 `X-Session-ID`를 받으며 인증 정보로 쓰지 않습니다. 정상 응답과 기존 API 3개는 유지합니다.
 
-보안·게시판 회귀는 **Python 3.14 local 214개, Python 3.12 실제 NeMo 포함 285개 통과**이며 RAG 시험과 분리했습니다. 판정 코어는 표준 라이브러리만 쓰며 파일 단독 실행 구조 시험을 통과했습니다. 기존 RAG 오류를 해결·재실행한 결과나 저장소 전체 통과가 아닙니다. 실제 NeMo rail과 fake 공급자 시험, 실제 유료 공급자 호출은 서로 다른 검증입니다. [마케팅 구현·시험 로그·마스킹 확대 측정](docs/MARKETING_IMPLEMENTATION_2026-11-09.md)을 참고하세요.
+보안·게시판 회귀는 **local 범위 시험 통과(실제 NeMo 시험은 별도)**이며 RAG 시험과 분리했습니다. 판정 코어는 표준 라이브러리만 쓰며 파일 단독 실행 구조 시험을 통과했습니다. 기존 RAG 오류를 해결·재실행한 결과나 저장소 전체 통과가 아닙니다. 실제 NeMo rail과 fake 공급자 시험, 실제 유료 공급자 호출은 서로 다른 검증입니다. [마케팅 구현·시험 로그·마스킹 확대 측정](docs/MARKETING_IMPLEMENTATION_2026-11-09.md)을 참고하세요.
 
 보존 브랜치 `wip/codex-legal-snapshot`은 복구용이며 `main`에 합치지 않습니다.
 
@@ -71,21 +71,19 @@ LangChain·LangGraph·LangSmith·RAG·임베딩·벡터 검색·memvid는 이 �
 
 메모리 데이터는 재시작하면 초기화됩니다. fake/mock 성공과 실제 공급자 호출 성공은 별도로 확인합니다.
 
-## 3. 보안 action 9개는 전체 필수
+## 3. 보안 action
 
 | action | 책임 |
 |---|---|
 | `validate_request_context` | 요청·snapshot·응답의 연결 확인 |
-| `check_session_risk` | 누적 위험과 기존 세션 차단 확인 |
 | `check_input_policy` | 법률 악용·jailbreak·injection·secret·privacy 검사 |
 | `mask_personal_data` | 저장·외부 전송·반환 전 정의한 개인정보 치환 |
 | `check_generation_admission` | 동시 실행·유한 대기열·대기 한도 |
 | `check_request_budget` | 원자 예산 확인·예약 |
 | `check_output_policy` | 생성 전체의 빈값·길이·정책 검사 |
 | `check_marketing_response` | 보장·과장 표현의 사람 검토 표시 |
-| `record_risk_event` | 확정 정책 차단의 중복 없는 위험 기록 |
 
-서비스가 **용량 확보 → 예산 예약 → 호출 → 정산 → 슬롯 반환**을 관리합니다. timeout·취소·실패 정리와 실제 NeMo rail의 호출·결과 소비를 시험했습니다. 현재 9개 action은 접수·안내·마케팅 각 대상 경계에 연결됐으며 유료 공급자 실호출은 미검증입니다.
+서비스가 **용량 확보 → 예산 예약 → 호출 → 정산 → 슬롯 반환**을 관리합니다. timeout·취소·실패 정리와 실제 NeMo rail의 호출·결과 소비를 시험했습니다. 현재 action은 접수·안내·마케팅 각 대상 경계에 연결됐으며 유료 공급자 실호출은 미검증입니다.
 
 ### 마케팅 강화: `check_marketing_response`
 
@@ -93,7 +91,7 @@ LangChain·LangGraph·LangSmith·RAG·임베딩·벡터 검색·memvid는 이 �
 
 정상 문구·보장 표현·부정/인용 문맥·개인정보·검사기 실패 사례를 테스트합니다. 정상 부정문과 보장 표현이 한 문장에 섞인 우회 사례도 포함합니다. 샘플 실행 성공과 AI 보안 확장 완료는 따로 확인합니다.
 
-내부 결정은 `ALLOW/BLOCK/TRANSFORM/REVIEW`, 사유는 `reasonCode/detailCode`입니다. 기존 `COST_LIMIT_BLOCKED`·`DYNAMIC_SESSION_BLOCKED`와 신규 제안을 구분합니다. 패턴 마스킹의 완전성이나 표현 검사의 법률적 적합성을 보장한다고 가정하지 않습니다.
+내부 결정은 `ALLOW/BLOCK/TRANSFORM/REVIEW`, 사유는 `reasonCode/detailCode`입니다. 기존 `COST_LIMIT_BLOCKED`와 신규 제안을 구분합니다. 패턴 마스킹의 완전성이나 표현 검사의 법률적 적합성을 보장한다고 가정하지 않습니다.
 
 ## 4. 최종 앱 API는 최대 11개
 
@@ -112,7 +110,7 @@ LangChain·LangGraph·LangSmith·RAG·임베딩·벡터 검색·memvid는 이 �
 
 ## 5. 개발 순서와 최소 학습 요구사항
 
-개발은 **보안 action 9개 완성 → 서비스 경계(용량·예산·정산) → 게시판·후기 → M01/M02 + 마케팅 검사 → 회귀·통합 시험** 순서입니다.
+개발은 **보안 action 완성 → 서비스 경계(용량·예산·정산) → 게시판·후기 → M01/M02 + 마케팅 검사 → 회귀·통합 시험** 순서입니다.
 
 기초 리뷰·답글 예제는 다음 순서만 유지합니다.
 
@@ -144,7 +142,7 @@ Swagger: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 uv run pytest -q -m "not nemo"
 ```
 
-실제 OpenAI 키·모델 접근은 별도 검증합니다. 보안 전용 환경과 전체 시험 방법은 [구현 기록](docs/L01_L02_IMPLEMENTATION.md)을 참고합니다.
+실제 OpenAI 키·모델 접근은 별도 검증합니다.
 
 ## 7. RAG·검색 기능 분리
 
@@ -180,5 +178,4 @@ uv run pytest -q -m "not nemo"
 
 ## 참고 문서
 
-- [전체 보안 이전 목표](docs/SECURITY_MIGRATION_PLAN.md) · [마케팅 게시판 계약](docs/LEGAL_MARKETING_BOARD.md)
-- [로컬 L01/L02 범위와 검증 기록](docs/L01_L02_IMPLEMENTATION.md)
+- [마케팅 게시판 계약](docs/LEGAL_MARKETING_BOARD.md)

@@ -25,14 +25,12 @@ flowchart TD
     Store --> Summary["C13 · snapshot summary"]
     Input -. BLOCK .-> Stop["safe response · reasonCode/detailCode"]
     Output -. BLOCK .-> Stop
-    Stop --> Risk["record_risk_event once"]
-    Risk --> Events["C14 · redacted security events"]
+    Stop --> Events["C14 · redacted security events"]
 
 %% 02 security actions. Split at this comment when rendering each diagram.
 flowchart TD
     Request["validated request"] --> Context["validate_request_context"]
-    Context --> Session["check_session_risk"]
-    Session --> Fixed["check_input_policy"]
+    Context --> Fixed["check_input_policy"]
     Fixed --> MaskIn["mask_personal_data · input"]
     MaskIn --> InputRail["NeMo input rail · local checks by default"]
     InputRail --> Admission["check_generation_admission · bounded queue"]
@@ -45,11 +43,9 @@ flowchart TD
     Marketing --> MaskOut["mask_personal_data · output"]
     MaskOut --> Bound["validate_request_context · output binding"]
     Bound --> Safe["safe JSON / checked SSE chunks"]
-    Session -. BLOCK .-> Deny["safe stop · no later calls"]
-    Fixed -. BLOCK .-> Deny
+    Fixed -. BLOCK .-> Deny["safe stop · no later calls"]
     Reserve -. BLOCK .-> Deny
     Out -. BLOCK .-> Deny
-    Deny --> Risk["record_risk_event · policy blocks only"]
     Call -. timeout/disconnect .-> Cleanup["cancel · bounded cleanup · settle once"]
     InputRail -. failure .-> Error["fail closed · technical error"]
     Context -. mismatch .-> Error

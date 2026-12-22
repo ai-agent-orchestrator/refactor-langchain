@@ -18,8 +18,7 @@
 ## 확정 결정
 
 1. S0에서 새 의존성 설치 전에 L01/L02를 별도 커밋한다. `context.py`의 공백 세션 병합 버그 수정도 포함한다.
-2. 세션 위험 적립은 **사용자 입력 정책 차단만** 한다. 출력 위반·검색 자료 차단은 기록만 한다. `RISK_REASONS`에서 `OUTPUT_POLICY_BLOCKED`를 제외하는 L02 계약 변경에는 새 시험을 추가하며 기존 시험 기대값은 유지한다.
-3. `check_retrieved_material(chunk)`는 입력 정책 패턴의 `retrieved` profile을 사용하는 별도 계약이다. BLOCK 청크만 제외·기록하고 `record_risk_event`를 호출하지 않는다. 전부 제외되면 EMPTY. 이번에는 계약만 정의하며 실제 연결은 B03 이후다.
+3. `check_retrieved_material(chunk)`는 입력 정책 패턴의 `retrieved` profile을 사용하는 별도 계약이다. BLOCK 청크만 제외·기록한다. 전부 제외되면 EMPTY. 이번에는 계약만 정의하며 실제 연결은 B03 이후다.
 4. Llama는 설치하지 않는다. S0 사양 보고 후 사용자가 모델을 결정한다.
 5. 검색 비교는 **키워드(memvid lex) 대 벡터**만 한다. RRF·가중식·혼합 검색은 하지 않는다.
 6. LangChain·LangGraph·LangSmith는 최종 개발 범위에 포함하지만 **이번에 설치하지 않는다**. B03 이후 역할은 각각 prompt/chain·분기 workflow·합성 평가/추적이다. LangSmith 원격 전송은 이번에 0이다.

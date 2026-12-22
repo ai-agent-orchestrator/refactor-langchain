@@ -6,7 +6,7 @@ LangChain·LangGraph·LangSmith·RAG·임베딩·벡터 RAG·memvid를 모두 �
 첫 목표는 **합성 상담 준비 안내문 10개에서 근거를 찾아, 출처가 있는 안내 답변 하나를 만드는 것**이다.
 큰 시스템부터 만들지 않고 같은 작은 예제를 일곱 개념으로 끝까지 이해한다.
 
-<div class="note"><strong>현재와 앞으로를 구분합니다.</strong><p>현재 개발 브랜치에는 기존 API 3개와 L01/L02 문맥·세션 위험 코드가 있으며 실제 NeMo를 포함한 95개 테스트를 통과했다. 이 문서의 LangChain·LangGraph·LangSmith·임베딩·memvid 검색은 앞으로 만들 설계다. 이 화면의 비교 체험은 고정된 학습 예시이며 실제 모델이나 검색기를 실행하지 않는다.</p></div>
+<div class="note"><strong>현재와 앞으로를 구분합니다.</strong><p>현재 개발 브랜치에는 기존 API 3개와 요청 문맥 검사 코드가 있으며 실제 NeMo를 포함한 95개 테스트를 통과했다. 이 문서의 LangChain·LangGraph·LangSmith·임베딩·memvid 검색은 앞으로 만들 설계다. 이 화면의 비교 체험은 고정된 학습 예시이며 실제 모델이나 검색기를 실행하지 않는다.</p></div>
 
 먼저 [개발 전 구조 설계안](RAG_ARCHITECTURE_REVIEW.md)을 Claude에게 검수한다.
 검수 피드백을 받고,
@@ -174,7 +174,7 @@ memvid에 외부 벡터로 전달**하는 어댑터를 설계한다. 실제 설�
 ## 8. LangGraph는 작은 분기 하나부터
 
 첫 그래프는 반복 없이 끝나는 고정 workflow다. 요청마다 별도 state를 만들며 초기 버전에서는
-대화 checkpoint와 영속 대화 기억을 사용하지 않는다. 세션 위험 저장소와 그래프 state는 서로 다른 책임이다.
+대화 checkpoint와 영속 대화 기억을 사용하지 않는다.
 
 ```text
 START → retrieve → 근거 유무 확인
@@ -250,21 +250,19 @@ LangSmith 원격 연동 완료 상태와 구분한다.
 LangSmith 장애는 보안 검사 실패와 구분한다. 기록 실패가 생겨도 보안 검사를 생략하거나 원문을
 실패 로그에 다시 출력하지 않는다. [LangSmith 평가 공식 문서](https://docs.langchain.com/langsmith/evaluation).
 
-## 11. 보안 action 9개와 연결하기
+## 11. 보안 action과 연결하기
 
 | 경계 | 연결할 action |
 |---|---|
 | 진입·반환 | validate_request_context |
-| 입력 전 | check_session_risk |
 | 질문·검색 근거 | check_input_policy |
 | 저장·임베딩 전송·최종 응답 | mask_personal_data |
 | 유료 단계 진입 | check_generation_admission |
 | 유료 임베딩·생성 호출 | check_request_budget |
 | 생성 전체 | check_output_policy |
 | 향후 M01/M02 | check_marketing_response |
-| 확정 정책 차단 | record_risk_event |
 
-L01/L02 외 action과 유료 pipeline의 실행 연결은 아직 후속 개발이다.
+문맥 검사 외 action과 유료 pipeline의 실행 연결은 아직 후속 개발이다.
 현재 마케팅 검사 실패 코드는 보존 브랜치에 있으며 정상 기능으로 재사용하지 않는다.
 이 전체 경계를 갖추기 전에는 실제 의뢰인 데이터나 공개 운영 검증이 완료됐다고 하지 않는다.
 
@@ -352,7 +350,5 @@ Llama의 정확한 모델 ID·정밀도·실행 서버는 하드웨어와 운영
 - [E5 공식 모델 카드](https://huggingface.co/intfloat/multilingual-e5-large-instruct)
 - [E5 Microsoft 기술 보고서](https://arxiv.org/html/2402.05672v1)
 - [Qwen 임베딩 비교용 모델 카드](https://huggingface.co/Qwen/Qwen3-Embedding-8B)
-- [현재 L01/L02 구현·검증](L01_L02_IMPLEMENTATION.md)
-- [전체 보안 이전 목표](SECURITY_MIGRATION_PLAN.md)
 - [법률 마케팅 게시판 목표](LEGAL_MARKETING_BOARD.md)
 - [개발 전 구조 설계안](RAG_ARCHITECTURE_REVIEW.md)

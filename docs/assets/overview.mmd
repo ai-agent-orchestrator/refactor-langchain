@@ -25,5 +25,4 @@ flowchart TD
     Store --> Summary["C13 · snapshot summary"]
     Input -. BLOCK .-> Stop["safe response · reasonCode/detailCode"]
     Output -. BLOCK .-> Stop
-    Stop --> Risk["record_risk_event once"]
-    Risk --> Events["C14 · redacted security events"]
+    Stop --> Events["C14 · redacted security events"]

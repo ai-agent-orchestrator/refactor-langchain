@@ -81,8 +81,8 @@ def chain_svg(title,items,notes,h=385,connect_through=7):
  for i,n in enumerate(notes): s+=f'<text class="sub" x="8" y="{304+i*25}">{E(n)}</text>'
  return s+'</svg>'
 
-security=chain_svg('9개 action: 문맥·세션, 입력, 마스킹, 용량·예산, 생성, 출력, 반환',[
- ('01 문맥 · 세션 확인','validate_request_context','check_session_risk'),
+security=chain_svg('보안 action: 문맥, 입력, 마스킹, 용량·예산, 생성, 출력, 반환',[
+ ('01 문맥 확인','validate_request_context','요청 바인딩'),
  ('02 입력 정책','check_input_policy','고정 규칙 · 입력 rail'),
  ('03 입력 마스킹','mask_personal_data','외부 호출 전 PII 치환'),
  ('04 용량 → 예산','check_generation_admission','check_request_budget'),
@@ -90,8 +90,8 @@ security=chain_svg('9개 action: 문맥·세션, 입력, 마스킹, 용량·예�
  ('06 출력 정책','check_output_policy','marketing 정책은 추가 검사'),
  ('07 최종 마스킹','mask_personal_data','검사한 안전 본문만 전달'),
  ('08 문맥 확인 · 응답','요청 바인딩 재확인','JSON / 검사 완료 SSE'),
- ],['BLOCK → 사유 코드 확정 → record_risk_event 1회 → 안전 응답; 이후 단계 실행 금지',
- 'finally: 미종료 예약 정산·슬롯 반환. 과부하·문맥 오류는 기술 error이며 공격 점수 제외.',
+ ],['BLOCK → 사유 코드 확정 → 안전 응답; 이후 단계 실행 금지',
+ 'finally: 미종료 예약 정산·슬롯 반환. 과부하·문맥 오류는 기술 error.',
  '유료 단계마다 용량 → 예산 → 호출 → 정산 → 반환. 중첩 슬롯 획득 금지. 기본 검사는 로컬.'])
 
 sse=chain_svg('SSE 출력과 예약 상태 전이',[
@@ -141,19 +141,16 @@ pages.append(('보안 Python action의 실행 경계','04 / SECURITY PIPELINE',
  strip('강제 규칙','클라이언트는 action 이름·임계값·Python 실행 경로를 지정할 수 없다. 업무 변경 action도 없다.')))
 action_rows=[
  ('validate_request_context','입력·반환 직전','서버 문맥 바인딩 · A/B 혼합 방지'),
- ('check_session_risk','세션 상태 조회','DYNAMIC_SESSION_BLOCKED · TTL/용량 제한'),
  ('check_input_policy','고정 위험 규칙','법률 악용·injection·secret·privacy · profile별 적용'),
  ('mask_personal_data','전송·저장·반환 전','정의한 PII 패턴 치환 · 자유문 이름 완전 탐지 아님'),
  ('check_generation_admission','각 유료 호출 전','동시 2 · 대기 4 · 대기 한도 0.5초'),
  ('check_request_budget','각 유료 호출 직전','Decimal + lock으로 검사/예약 원자 처리'),
  ('check_output_policy','전체 생성 후','빈값·길이·정책 검사 · 실패 시 안전 종료'),
  ('check_marketing_response','M01/M02 출력','보장·과장 표현 → 사람 검토 · 자동 게시 없음'),
- ('record_risk_event','정책 BLOCK 확정 후','점수 1회 기록 · 원 사유는 detailCode 유지'),
 ]
-pages.append(('9개 action 확정 · 함수와 사유 코드 구분','05 / ACCEPTED SECURITY DESIGN',
- '<p class="lead">기존 7개 + 요청 문맥·생성 진입 제어 2개. 설계 확정이며 실제 구현·설치는 후속 작업.</p>'+table(['Python action','호출 시점','동작과 제한'],[(code(a),E(b),E(c)) for a,b,c in action_rows])+
- strip('실패 구분','문맥 불일치 500 · 용량 초과 503. 정책 차단과 다르며 위험 점수로 적립하지 않음.')+
- strip('이유와 계약','async-security-explained.html: 도입 이유·자원 수명·취소·비교 실험·설정 상세.')))
+pages.append(('보안 action · 함수와 사유 코드 구분','05 / ACCEPTED SECURITY DESIGN',
+ '<p class="lead">요청 문맥·입력·마스킹·용량·예산·출력 검사.</p>'+table(['Python action','호출 시점','동작과 제한'],[(code(a),E(b),E(c)) for a,b,c in action_rows])+
+ strip('실패 구분','문맥 불일치 500 · 용량 초과 503. 정책 차단과 다름.')))
 pages.append(('안전한 SSE와 취소·비용 정산','06 / STREAM & RESOURCE LIFECYCLE',
  '<p class="lead">첫 버전은 전체 답변을 검사한 뒤 전송한다. 비동기 처리와 실시간 토큰 공개는 별개의 선택이다.</p>'+sse+
  strip('이미 발생한 비용','출력 차단·오류·연결 종료여도 호출이 시작됐다면 정산. 미확인 usage를 0으로 만들지 않음.')+
@@ -182,9 +179,8 @@ excluded_rows=[
 pages.append(('범위를 줄이고 검증 가능한 단위로','08 / EXCLUSIONS & ACCEPTANCE',
  '<p class="lead">기존 37개 = 선정 11개 + 제외 26개. 신규 10개를 합친 목표 21개 모두 현재 설계 상태다.</p>'+table(['원본 ID','제외 영역','이번 실험의 선택'],[(E(a),E(b),E(c)) for a,b,c in excluded_rows])+
  cards([('보안 검증','정상·공격·PII·마케팅 · 오류 원문 누출 0'),('비용 검증','동시 예약·단발 정산 · 호출 전후 취소'),('SSE 검증','검사 전 본문 0 · terminal 1회 · 단절 cleanup')])+
- '<p class="sources">근거: 원본 API_STATUS_SPEC · AiController/DTO · LegalFixedGuardService · LegalDynamicGuardService · AiCostControlService. 공식 근거와 전체 계약은 상세 설계서 참고.</p>'+
- strip('다음 구현','기반 부품 → 보안 action 9개·NeMo rail → AI pipeline → 실호출 → 법률 게시판·SSE. 인증·인가 제외.')+
- '<p><a href="security-migration.html">AI 보안 전체 이전 흐름도 · 설명 · 다음 구현 목표</a></p>'+
+ '<p class="sources">근거: 원본 API_STATUS_SPEC · AiController/DTO · LegalFixedGuardService · AiCostControlService. 공식 근거와 전체 계약은 상세 설계서 참고.</p>'+
+ strip('다음 구현','기반 부품 → 보안 action·NeMo rail → AI pipeline → 실호출 → 법률 게시판·SSE. 인증·인가 제외.')+
  strip('다음 단계','① fastapi-lab → ③ hybrid-lab → ② ai-service. 이번 문서는 첫 단계 구현을 위한 DRAFT.')))
 
 style='''
@@ -195,11 +191,9 @@ articles=''.join(f'<article class="page" id="page-{i}" aria-label="{i}. {E(title
 script='''const pages=[...document.querySelectorAll('.page')];let n=0;function show(i){n=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,j)=>p.hidden=j!==n);document.getElementById('counter').textContent=`${n+1} / ${pages.length} · ${pages[n].querySelector('h1').textContent}`;document.getElementById('prev').disabled=n===0;document.getElementById('next').disabled=n===pages.length-1;history.replaceState(null,'',`#page-${n+1}`);window.scrollTo(0,0)}document.getElementById('prev').onclick=()=>show(n-1);document.getElementById('next').onclick=()=>show(n+1);document.getElementById('print').onclick=()=>window.print();document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(n+1);if(e.key==='ArrowLeft')show(n-1)});const initial=Number(location.hash.replace('#page-',''));show(Number.isInteger(initial)&&initial>0?initial-1:0);'''
 html='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Legal Intake · FastAPI Backend · Dark Tablet</title><style>'+style+'</style></head><body><header class="controls"><span class="counter" id="counter" aria-live="polite"></span><button id="prev" aria-label="이전 페이지">← 이전</button><button id="next" aria-label="다음 페이지">다음 →</button><button id="print">인쇄 / PDF</button></header><main>'+articles+'</main><nav class="links" aria-label="설계 자료"><a href="BACKEND_DESIGN.md">상세 백엔드 설계</a> · <a href="api-catalog.json">API 선정 데이터</a> · <a href="backend-flows.mmd">Mermaid 원본</a> · <a href="assets/overview.svg">전체 흐름 SVG</a> · <a href="assets/security-actions.svg">보안 흐름 SVG</a></nav><script>'+script+'</script></body></html>'
 (ROOT/'backend-dark-tablet.html').write_text(html,encoding='utf-8')
-security_policy=json.loads((ROOT/'async-security-design.json').read_text(encoding='utf-8'))
-assert {r[0] for r in action_rows} == set(security_policy['actions'])
 mermaid=(ROOT/'backend-flows.mmd').read_text(encoding='utf-8')
 part1,tail=mermaid.split('%% 02 security actions.',1)
 part2,part3=tail.split('%% 03 SSE lifecycle.',1)
-for name,source in [('overview',part1),('security-actions',part2[part2.index('flowchart TD'):]),('sse-lifecycle',part3[part3.index('sequenceDiagram'):])]:
+for name,source in [('overview',part1),('sse-lifecycle',part3[part3.index('sequenceDiagram'):])]:
  (ASSETS/(name+'.mmd')).write_text(source.strip()+'\n',encoding='utf-8')
 print(f'Generated {len(pages)} pages, {len(APIS)} APIs, 3 SVGs. Original API coverage: 37/37.')

@@ -10,7 +10,7 @@
 | GET /api/intakes/{intake_id} | def | 조회 200, 사용자 정의 INTAKE_NOT_FOUND 404 |
 | POST /api/intakes/{intake_id}/guidance | async def | 저장된 접수로 await AI 안내 200, 호출 실패 AI_REQUEST_FAILED 502 |
 
-이 MVP는 기존 Spring의 동일 경로와 모든 요청·응답 필드가 호환되는 전체 이전본이 아닙니다. 별도의 작은 학습 계약입니다. 앞서 설계한 21개 API·NeMo action 9개는 후속 설계로 유지하며 이번에 전부 구현했다고 표시하지 않습니다.
+이 MVP는 기존 Spring의 동일 경로와 모든 요청·응답 필드가 호환되는 전체 이전본이 아닙니다. 별도의 작은 학습 계약입니다. 앞서 설계한 21개 API·NeMo action은 후속 설계로 유지하며 이번에 전부 구현했다고 표시하지 않습니다.
 
 ## 2. 실행
 

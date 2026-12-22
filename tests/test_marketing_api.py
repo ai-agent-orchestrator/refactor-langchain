@@ -84,7 +84,6 @@ def test_entire_generated_output_is_reviewed_masked_and_only_safe_reply_is_saved
         assert draft["matchedRules"] == ["UNCONDITIONAL_WIN"]
         assert "무조건 승소" not in draft["text"] and "[PHONE]" in draft["text"]
         assert draft["status"] == "DRAFT" and draft["ruleVersion"] == marketing_core.RULE_VERSION
-        assert not application.state.risk_store.events
         assert application.state.admission.active == 0
         assert all(r.state == "ESTIMATED" for r in application.state.budget_store.reservations.values())
         read = client.get(f"/api/posts/{post_id}/reviews").json()[0]
@@ -129,7 +128,7 @@ def test_checker_failure_does_not_return_or_save_unchecked_draft(backend, monkey
             response = client.post(path)
             assert response.status_code == 503 and "unchecked" not in response.text
         assert client.get(f"/api/posts/{post_id}/reviews").json()[0]["replyDraft"] is None
-        assert not application.state.risk_store.events and application.state.admission.active == 0
+        assert application.state.admission.active == 0
 
 
 @pytest.mark.parametrize("backend", BACKENDS)
@@ -146,7 +145,7 @@ def test_missing_records_and_budget_block_never_call_provider(backend):
         assert client.post(f"/api/posts/{post_id}/ai-summary").json()["reasonCode"] == "COST_LIMIT_BLOCKED"
         assert client.post(f"/api/reviews/{review_id}/reply-draft").json()["reasonCode"] == "COST_LIMIT_BLOCKED"
         provider.ask.assert_not_awaited()
-        assert application.state.admission.active == 0 and not application.state.risk_store.events
+        assert application.state.admission.active == 0
 
 
 def test_summary_rejects_snapshot_changed_during_generation():

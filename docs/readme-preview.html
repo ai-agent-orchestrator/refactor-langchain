@@ -2,60 +2,82 @@
 :root{color-scheme:dark;--bg:#0e1725;--panel:#162438;--line:#2b405b;--text:#e8eff7;--muted:#adbed2;--cyan:#6bd6e8;--blue:#68a8ff}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:#09101b;color:var(--text);font-family:"Malgun Gothic",system-ui,sans-serif;font-size:16px;line-height:1.95}a{color:var(--cyan);text-underline-offset:4px}a:hover{color:var(--text)}a:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}.top{max-width:1220px;margin:auto;padding:22px 26px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}.top strong{color:var(--cyan);letter-spacing:1px;margin-right:auto}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;max-width:1220px;margin:0 auto 40px;padding:0 22px}.toc{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.toc summary{font-weight:600;color:var(--cyan);cursor:pointer;padding-bottom:10px}.toc nav{display:grid;gap:3px}.toc a{font-size:13px;text-decoration:none;color:var(--muted);padding:6px 8px;border-radius:6px;line-height:1.7}.toc a:hover{background:#1b3a50;color:var(--text)}article{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:35px 42px;min-width:0}h1{font-size:32px;line-height:1.5;margin:0 0 20px;letter-spacing:-1px}h2{font-size:25px;line-height:1.55;margin:52px 0 18px;padding-top:24px;border-top:1px solid var(--line);color:var(--cyan)}h3{font-size:19px;line-height:1.7;margin:28px 0 12px;color:var(--blue)}p{margin:0 0 18px}li{margin-bottom:7px}strong{font-weight:600}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.8;margin:20px 0 26px;table-layout:auto}th{background:#1b3a50;color:var(--cyan);text-align:left}td,th{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}tr:nth-child(even){background:#122033}pre{padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow-x:auto;font-size:14px;line-height:1.85;margin:20px 0 25px;tab-size:4}code{font-family:Consolas,"Malgun Gothic",monospace}p code,li code,td code{font-size:.9em;color:#b8eaf2;background:#14283a;border-radius:4px;padding:1px 4px}img{width:100%;height:auto;display:block;border-radius:10px}article details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 18px;margin:13px 0}article details summary{cursor:pointer;color:var(--cyan);font-size:15px;line-height:1.85}article details p{font-size:15px;margin:14px 0 4px;color:var(--text)}.table-wrap{overflow-x:auto}.bottom{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;color:var(--muted);font-size:13px}.badge{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:12px;color:var(--cyan);margin-bottom:20px}.jump{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:24px;font-size:13px}@media(max-width:950px){.layout{grid-template-columns:1fr;max-width:850px}.toc{position:static;max-height:280px}.toc nav{grid-template-columns:repeat(2,minmax(0,1fr))}article{padding:26px}.top{padding:20px 24px}h1{font-size:28px}}@media(max-width:560px){.layout{padding:0 10px;gap:12px}article{padding:23px 17px;border-radius:12px}h1{font-size:25px}h2{font-size:22px}body{font-size:16px}td,th{padding:9px}pre{padding:14px;font-size:13px}.toc nav{grid-template-columns:1fr}.top{padding:18px 15px}table{font-size:13px;min-width:460px}}@media print{@page{size:A4;margin:16mm}body{background:var(--bg);print-color-adjust:exact;-webkit-print-color-adjust:exact}.top,.toc,.jump{display:none}.layout{display:block;max-width:none;padding:0;margin:0}article{border:0;border-radius:0;padding:0}h1{font-size:24px}h2{font-size:20px;break-after:avoid}h3{break-after:avoid}body{font-size:12px;line-height:1.8}pre,table{font-size:10px}details{break-inside:avoid}details p{display:block}pre{white-space:pre-wrap}a{overflow-wrap:anywhere}}
 </style></head><body>
 <header class="top"><strong>LEGAL INTAKE / PROJECT README</strong><span>SECURITY + RETRIEVAL · 2026-11-06</span><a href="../README.md">Markdown 원문</a><a href="rag-basic-dark-tablet.html">기본 공부자료</a><a href="rag-architecture-dark-tablet.html">구조 검수</a></header>
-<div class="layout"><details class="toc" open><summary>README 목차</summary><nav aria-label="README 목차"><a href="#section-1">1. 개발 방향과 필수 구성</a><a href="#section-2">2. 현재 구현과 검증 범위</a><a href="#section-3">3. 최소 개념: 벡터와 코사인 유사도</a><a href="#section-4">4. 기본 처리 흐름</a><a href="#section-5">5. 보안 action 9개는 전체 필수</a><a href="#section-6">6. 최종 앱 API는 최대 11개</a><a href="#section-7">7. 진행 순서와 최소 학습 요구사항</a><a href="#section-8">8. 현재 MVP 실행</a><a href="#section-9">9. 공부 자료와 검수 문서</a><a href="#section-10">10. 저장소 발전 순서</a></nav></details><article><h1>Legal Intake FastAPI Lab</h1>
-<p>FastAPI 기반 상담 준비 안내와 법률 마케팅 도구를 만드는 공개 프로젝트입니다. <strong>보안 action 9개와 LangChain·LangGraph·LangSmith·RAG·임베딩·벡터 RAG·memvid를 필수 개발 범위</strong>에 포함합니다. 앱 API는 기존 MVP를 포함해 <strong>최대 11개</strong>로 제한합니다.</p>
-<p><a href="../README.md">한국어</a> | <a href="../README.en.md">English</a></p>
-<h2 id="section-1">1. 개발 방향과 필수 구성</h2>
-<p>첫 기능은 <strong>합성 안내문 10개에서 근거를 찾아 기존 안내 API가 답하도록 만드는 것</strong>입니다. 생성은 Llama 계열, 검색 임베딩은 로컬 <code>multilingual-e5-large-instruct</code>를 우선 검토합니다. 정확한 모델·실행 환경은 검수 후 확정합니다. Qwen은 기본 실행 범위에서 제외합니다.</p>
+<div class="layout"><details class="toc" open><summary>README 목차</summary><nav aria-label="README 목차"><a href="#section-1">원본 프로젝트 설명 (아래 내용 보존)</a><a href="#section-2">1. 개발 범위</a><a href="#section-3">2. 현재 구현 상태</a><a href="#section-4">3. 보안 action</a><a href="#section-5">4. 최종 앱 API는 최대 11개</a><a href="#section-6">5. 개발 순서와 최소 학습 요구사항</a><a href="#section-7">6. 현재 MVP 실행</a><a href="#section-8">7. RAG·검색 기능 분리</a><a href="#section-9">8. 저장소 발전 순서</a><a href="#section-10">참고 문서</a></nav></details><article><h1>refactor-langchain - 단계별 리뷰 답글 서버</h1>
+<p><code>legal-intake-fastapi-lab</code>의 원본 코드를 보존하고 <code>ohgi-review-server</code>를 LangChain·LangGraph로 발전시킨 학습 저장소입니다. <strong>main은 원본 기준과 안내</strong>, 실제 실습 코드는 아래 세 브랜치에서 확인합니다.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>구성</th>
-<th>역할</th>
-<th>최소 적용</th>
+<th>브랜치</th>
+<th>누적 구현</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>LangChain</td>
-<td>각 작업의 부품</td>
-<td>메시지·프롬프트 템플릿·LCEL·retriever·구조화 출력</td>
+<td><a href="https://github.com/ai-agent-orchestrator/refactor-langchain/tree/branch1">branch1</a></td>
+<td>1·2단계: LCEL 비동기 체인, 구조화 출력</td>
+<td><a href="https://github.com/ai-agent-orchestrator/refactor-langchain/blob/branch1/ohgi-review-server/docs/01_LCEL.md">1단계</a>, <a href="https://github.com/ai-agent-orchestrator/refactor-langchain/blob/branch1/ohgi-review-server/docs/02_STRUCTURED_OUTPUT.md">2단계</a></td>
 </tr>
 <tr>
-<td>LangGraph</td>
-<td>실행 순서와 분기</td>
-<td>검색 → 근거 있음: 생성 / 근거 없음: 자료 요청</td>
+<td><a href="https://github.com/ai-agent-orchestrator/refactor-langchain/tree/branch2">branch2</a></td>
+<td>3·4단계: 상한 있는 자체 검토·재작성, SSE</td>
+<td><a href="https://github.com/ai-agent-orchestrator/refactor-langchain/blob/branch2/ohgi-review-server/docs/03_REVIEW_GRAPH.md">3단계</a>, <a href="https://github.com/ai-agent-orchestrator/refactor-langchain/blob/branch2/ohgi-review-server/docs/04_SSE.md">4단계</a></td>
 </tr>
 <tr>
-<td>LangSmith</td>
-<td>추적과 평가</td>
-<td>단계별 시간·결과·버전, 합성 질문 dataset 실험</td>
-</tr>
-<tr>
-<td>RAG</td>
-<td>검색 자료를 근거로 답하는 방식</td>
-<td>상담 준비 안내문을 근거로 사용</td>
-</tr>
-<tr>
-<td>임베딩</td>
-<td>문장을 숫자 벡터로 표현</td>
-<td>E5로 문서와 질문 encode</td>
-</tr>
-<tr>
-<td>벡터 RAG</td>
-<td>벡터 유사도 검색을 이용하는 RAG</td>
-<td>표현이 다른 질문에서도 관련 근거 찾기</td>
-</tr>
-<tr>
-<td>memvid</td>
-<td>문서·벡터·검색 인덱스 저장</td>
-<td>마스킹된 청크·출처를 <code>.mv2</code>에서 검색</td>
+<td><a href="https://github.com/ai-agent-orchestrator/refactor-langchain/tree/branch3">branch3</a></td>
+<td>5·6단계: 체크포인터 수정 API, 매장 규정 Chroma RAG</td>
+<td><a href="https://github.com/ai-agent-orchestrator/refactor-langchain/blob/branch3/ohgi-review-server/docs/05_MEMORY.md">5단계</a>, <a href="https://github.com/ai-agent-orchestrator/refactor-langchain/blob/branch3/ohgi-review-server/docs/06_POLICY_RAG.md">6단계</a></td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>memvid는 RAG의 저장·검색 부품입니다.</strong> 처음에는 별도 벡터 DB나 다중 에이전트를 추가하지 않습니다. 새 검색 기능은 <strong>Claude 검수 → 지적 반영 → 최종 개발안 확정 → 단계별 구현</strong> 순서로 진행합니다.</p>
-<h2 id="section-2">2. 현재 구현과 검증 범위</h2>
-<p>2026-11-06 기준입니다. 공개 커밋과 로컬 미커밋 작업을 구분합니다.</p>
+<pre><code class="language-powershell">git switch branch3
+cd ohgi-review-server
+uv sync --python 3.14
+uv run uvicorn app.main:app --port 8011
+</code></pre>
+<p>기본 fake 모드로 API 흐름을 확인할 수 있습니다. 브랜치 전환 전에 서버를 종료하고 전환 후 <code>uv sync</code>를 다시 실행하세요. 브랜치별 실제 사용법은 위 단계 문서를 기준으로 봅니다.</p>
+<p><strong>학습자료:</strong> <a href="https://github.com/ai-agent-orchestrator/refactor-langchain/blob/branch3/ohgi-review-server/output/pdf/LANGCHAIN_REFACTOR_STUDY_DARK.pdf">26쪽 다크모드 PDF</a> · <a href="https://github.com/ai-agent-orchestrator/refactor-langchain/blob/branch3/ohgi-review-server/docs/LECTURE_TO_CODE.md">수업 → 코드 주석집</a> · <a href="https://github.com/ai-agent-orchestrator/refactor-langchain/tree/branch3/ohgi-review-server/docs/study/diagrams">Mermaid 원본</a> · <a href="https://github.com/ai-agent-orchestrator/refactor-langchain/blob/branch3/ohgi-review-server/docs/VALIDATION.md">검증 결과</a>.</p>
+<p>개인 복습을 위한 AI 생성 참고 구현입니다. 수업 제출 규칙을 확인하고 본인이 작성·검증한 코드와 구분해 사용하세요. 원본 저장소의 다른 앱과 미커밋 작업은 변경하지 않았습니다.</p>
+<hr />
+<h2 id="section-1">원본 프로젝트 설명 (아래 내용 보존)</h2>
+<h1>Legal Intake FastAPI Lab</h1>
+<p>FastAPI 기반 상담 준비 안내와 법률 마케팅 도구를 만드는 공개 프로젝트입니다. 이 저장소의 <strong>필수 개발 범위는 기존 접수·안내 Python action, 기본 보안 검사, 법률 마케팅 강화</strong>입니다. 앱 API는 기존 MVP를 포함해 <strong>최대 11개</strong>로 제한합니다.</p>
+<p>LangChain·LangGraph·LangSmith·RAG·임베딩·벡터 검색·memvid는 이 저장소의 필수 범위가 아니며, <strong>리서치 multi-agent 검색 도구 저장소에서 따로 완성</strong>합니다. (<a href="#7-rag%EA%B2%80%EC%83%89-%EA%B8%B0%EB%8A%A5-%EB%B6%84%EB%A6%AC">7. RAG·검색 기능 분리</a>)</p>
+<p><a href="../README.md">한국어</a> | <a href="../README.en.md">English</a></p>
+<h2 id="section-2">1. 개발 범위</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>포함</th>
+<th>제외 (리서치 저장소로 이동)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>접수·안내</td>
+<td>접수 등록·조회, 저장된 사실 기반 비동기 안내</td>
+<td>검색 근거 기반 안내 생성</td>
+</tr>
+<tr>
+<td>보안</td>
+<td>입력·출력 정책, 개인정보 마스킹과 서비스의 용량·예산·정산 관리</td>
+<td>RAG 자료 검사·근거 판정</td>
+</tr>
+<tr>
+<td>마케팅</td>
+<td>게시글·후기, M01 요약, M02 답변 초안, <code>check_marketing_response</code></td>
+<td>검색 결과를 활용한 마케팅 초안</td>
+</tr>
+<tr>
+<td>검색·생성</td>
+<td>기존 OpenAI 비동기 어댑터와 fake client</td>
+<td>LangChain·LangGraph·LangSmith·E5·memvid·Llama</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>완료 기준은 &quot;action이 구현·연결되고 시험을 통과했는가&quot;입니다.</strong> 계획 문서의 존재나 샘플 실행 성공을 완료로 보지 않습니다.</p>
+<h2 id="section-3">2. 현재 구현 상태</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -70,28 +92,30 @@
 </tr>
 <tr>
 <td>선별 기반 <code>4fcc698</code></td>
-<td>결정 DTO·불변 문맥·용량 관리자·예산 장부·위험 저장소</td>
+<td>결정 DTO·불변 문맥·용량 관리자·예산 장부</td>
 </tr>
 <tr>
-<td>L01 NeMo 래퍼 / L02 문맥·세션 위험</td>
-<td>로컬 작업 폴더에 구현 중이며 아직 미커밋. 실제 NeMo 포함 최근 시험 기록은 95 passed</td>
+<td>L01 NeMo 래퍼 / L02 요청 문맥</td>
+<td>보안 입력 action 기반 구현. 실제 NeMo 시험은 별도 환경으로 구분</td>
 </tr>
 <tr>
-<td>LangChain·LangGraph·LangSmith·E5·memvid RAG</td>
-<td>필수 개발 대상으로 설계. 아직 구현·실모델·원격 연동 검증 전</td>
+<td>보안 action</td>
+<td>2026-11-09 <code>feat/marketing-actions</code>: 구현·연결. 독립 마케팅 코어·얇은 어댑터 추가. <a href="MARKETING_IMPLEMENTATION_2026-11-09.md">현황·시험·제한</a></td>
 </tr>
 <tr>
 <td>법률 마케팅 게시판·M01/M02</td>
-<td>후속 구현. 보존본의 실패한 마케팅 검사 코드를 완료본으로 사용하지 않음</td>
+<td>11개 API 전체 앱에 연결. 검토·마스킹한 초안만 반환하고 M02는 안전 초안만 저장. 자동 외부 게시 없음</td>
 </tr>
 <tr>
-<td>생성 모델</td>
-<td>현재 OpenAI 비동기 어댑터와 fake client. Llama 어댑터는 개발 예정</td>
+<td>RAG·검색 코드</td>
+<td>저장소에 남아 있으나 이 저장소의 범위 밖. 리서치 저장소로 이전 예정</td>
 </tr>
 </tbody>
 </table></div>
-<p>95개 기록은 새 RAG 기능의 완료 증거가 아닙니다. 보존 브랜치 <code>wip/codex-legal-snapshot</code>은 복구용이며 <code>main</code>에 합치지 않습니다. <a href="L01_L02_IMPLEMENTATION.md">로컬 L01/L02 범위와 검증 기록</a>.</p>
-<p>현재 루트 앱의 API:</p>
+<p>접수는 정의한 전화·이메일·주민번호 패턴을 <strong>저장 전에</strong> 가립니다. 안내는 저장값을 재검사·마스킹한 뒤 공급자에 보내고, 전체 출력 검사·최종 마스킹·문맥 검증 뒤 반환합니다. 등록의 정책 차단은 HTTP 200 + <code>blocked=true</code>이며 저장하지 않습니다. 등록·안내 모두 선택적 <code>X-Session-ID</code>를 받으며 인증 정보로 쓰지 않습니다. 정상 응답과 기존 API 3개는 유지합니다.</p>
+<p>보안·게시판 회귀는 **local 범위 시험 통과(실제 NeMo 시험은 별도)**이며 RAG 시험과 분리했습니다. 판정 코어는 표준 라이브러리만 쓰며 파일 단독 실행 구조 시험을 통과했습니다. 기존 RAG 오류를 해결·재실행한 결과나 저장소 전체 통과가 아닙니다. 실제 NeMo rail과 fake 공급자 시험, 실제 유료 공급자 호출은 서로 다른 검증입니다. <a href="MARKETING_IMPLEMENTATION_2026-11-09.md">마케팅 구현·시험 로그·마스킹 확대 측정</a>을 참고하세요.</p>
+<p>보존 브랜치 <code>wip/codex-legal-snapshot</code>은 복구용이며 <code>main</code>에 합치지 않습니다.</p>
+<p>기존 접수 MVP 팩터리(<code>create_app</code>)의 API는 다음 3개입니다. 실제 실행 대상 <code>app.main:app</code>은 <code>create_full_app</code>으로 조립한 11개 API 앱입니다.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -119,30 +143,7 @@
 </tbody>
 </table></div>
 <p>메모리 데이터는 재시작하면 초기화됩니다. fake/mock 성공과 실제 공급자 호출 성공은 별도로 확인합니다.</p>
-<h2 id="section-3">3. 최소 개념: 벡터와 코사인 유사도</h2>
-<ul>
-<li><strong>벡터:</strong> 임베딩 모델이 문장의 특징을 표현한 숫자 배열입니다.</li>
-<li><strong>코사인 유사도:</strong> 두 벡터의 방향이 얼마나 비슷한지 비교하는 기준입니다. 같은 모델 공간에서 관련 자료 후보를 정렬하는 데 사용합니다.</li>
-<li><strong>top-k:</strong> 가까운 후보를 몇 개 가져올지 정하는 값입니다. 후보가 있다고 충분한 근거가 있다는 뜻은 아닙니다.</li>
-<li>유사도는 정답 확률이나 법률적 정확도가 아닙니다. 문서와 질문의 모델·revision·차원·전처리를 일치시키고 검색 결과를 검증합니다.</li>
-</ul>
-<p>이번에는 Legal Intake를 이해하는 <strong>최소 개념 공부</strong>로 제한합니다. 별도 리서치 시스템·개인 검색식·Llama 질의 요약기·맞춤 랭킹 설계는 추가하지 않습니다.</p>
-<h2 id="section-4">4. 기본 처리 흐름</h2>
-<pre><code class="language-text">미리 적재:
-합성 안내문 → 검사·마스킹 → 토큰 분할 → E5 문서 임베딩 → memvid
-
-질문 응답:
-요청 문맥·세션·입력 검사·마스킹
- → E5 질문 임베딩 → memvid 검색 → 자료 검사·근거 판정
- → LangGraph 분기
-    ├─ 근거 있음: LangChain 템플릿 → Llama → 구조화 초안
-    └─ 근거 없음: 추가 자료 요청, 생성 호출 0회
- → 출처 ID·전체 출력 검사 → 최종 마스킹·문맥 확인 → 응답
-
-LangSmith: 각 단계의 추적·합성 dataset 평가, 전송 전 기록 정보 처리
-</code></pre>
-<p>E5의 길이 제한을 고려해 문서를 나누고 출처·문서 버전·모델 revision을 보존합니다. 구조화 출력은 내부 DTO에 먼저 적용하고 기존 정상 응답 계약을 유지합니다. 민감한 원문·키·예외·metadata가 trace로 전송되지 않도록 처리합니다. 실제 LangSmith trace 확인과 평가 실험을 완료 조건에 포함합니다.</p>
-<h2 id="section-5">5. 보안 action 9개는 전체 필수</h2>
+<h2 id="section-4">3. 보안 action</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -154,10 +155,6 @@ LangSmith: 각 단계의 추적·합성 dataset 평가, 전송 전 기록 정보
 <tr>
 <td><code>validate_request_context</code></td>
 <td>요청·snapshot·응답의 연결 확인</td>
-</tr>
-<tr>
-<td><code>check_session_risk</code></td>
-<td>누적 위험과 기존 세션 차단 확인</td>
 </tr>
 <tr>
 <td><code>check_input_policy</code></td>
@@ -183,19 +180,15 @@ LangSmith: 각 단계의 추적·합성 dataset 평가, 전송 전 기록 정보
 <td><code>check_marketing_response</code></td>
 <td>보장·과장 표현의 사람 검토 표시</td>
 </tr>
-<tr>
-<td><code>record_risk_event</code></td>
-<td>확정 정책 차단의 중복 없는 위험 기록</td>
-</tr>
 </tbody>
 </table></div>
-<p>서비스가 <strong>용량 확보 → 예산 예약 → 호출 → 정산 → 슬롯 반환</strong>을 관리합니다. timeout·취소·실패에서도 정리를 보장하고, 검사 함수 단위 시험과 실제 NeMo rail의 호출·결과 소비 시험을 구분합니다. 모든 action이 이미 구현·연결됐다는 뜻은 아닙니다.</p>
-<h3>이번 필수: <code>check_marketing_response</code></h3>
+<p>서비스가 <strong>용량 확보 → 예산 예약 → 호출 → 정산 → 슬롯 반환</strong>을 관리합니다. timeout·취소·실패 정리와 실제 NeMo rail의 호출·결과 소비를 시험했습니다. 현재 action은 접수·안내·마케팅 각 대상 경계에 연결됐으며 유료 공급자 실호출은 미검증입니다.</p>
+<h3>마케팅 강화: <code>check_marketing_response</code></h3>
 <p>법률 마케팅 게시판의 <strong>M01 요약과 M02 답변 초안은 전체 출력 검사 후 이 action을 반드시 통과</strong>하고, 최종 마스킹·문맥 확인 뒤에만 반환합니다. 보장·과장 표현은 검토 필요로 표시하고 안전하게 정리한 초안만 제공하며 자동 게시하지 않습니다.</p>
 <p>정상 문구·보장 표현·부정/인용 문맥·개인정보·검사기 실패 사례를 테스트합니다. 정상 부정문과 보장 표현이 한 문장에 섞인 우회 사례도 포함합니다. 샘플 실행 성공과 AI 보안 확장 완료는 따로 확인합니다.</p>
-<p>내부 결정은 <code>ALLOW/BLOCK/TRANSFORM/REVIEW</code>, 사유는 <code>reasonCode/detailCode</code>입니다. 기존 <code>COST_LIMIT_BLOCKED</code>·<code>DYNAMIC_SESSION_BLOCKED</code>와 신규 제안을 구분합니다. 패턴 마스킹의 완전성이나 표현 검사의 법률적 적합성을 보장한다고 가정하지 않습니다.</p>
-<h2 id="section-6">6. 최종 앱 API는 최대 11개</h2>
-<p>아래는 검수할 목표 구성입니다. <strong>현재 루트 구현은 기존 3개</strong>이며 적재·검색·평가를 위한 공개 API는 추가하지 않습니다.</p>
+<p>내부 결정은 <code>ALLOW/BLOCK/TRANSFORM/REVIEW</code>, 사유는 <code>reasonCode/detailCode</code>입니다. 기존 <code>COST_LIMIT_BLOCKED</code>와 신규 제안을 구분합니다. 패턴 마스킹의 완전성이나 표현 검사의 법률적 적합성을 보장한다고 가정하지 않습니다.</p>
+<h2 id="section-5">4. 최종 앱 API는 최대 11개</h2>
+<p>아래 11개 operation을 <code>app.main:app</code>에서 제공합니다. 기존 MVP 팩터리 3개와 전체 앱 11개는 각각 별도 시험으로 고정합니다.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -237,9 +230,9 @@ LangSmith: 각 단계의 추적·합성 dataset 평가, 전송 전 기록 정보
 </tr>
 </tbody>
 </table></div>
-<p>이전 상세 설계의 21개는 과거 후보 목록입니다. 게시글 수정·삭제·독립 Chat/SSE·단독 guardrail API를 여기에 더하지 않습니다. 동기 비교는 별도 학습 앱에서 진행합니다.</p>
-<h2 id="section-7">7. 진행 순서와 최소 학습 요구사항</h2>
-<p>개발은 <strong>설계 검수 → 필수 보안 경계 → 문서 적재 → E5·memvid → LangChain·Llama → LangGraph → LangSmith 평가 → guidance 연결</strong> 순서입니다. <a href="RAG_ARCHITECTURE_REVIEW.md">구조 설계</a>를 기준으로 최종안을 확정합니다.</p>
+<p>이전 상세 설계의 21개는 과거 후보 목록입니다. 게시글 수정·삭제·독립 Chat/SSE·단독 guardrail API·검색 API를 여기에 더하지 않습니다. 동기 비교는 별도 학습 앱에서 진행합니다.</p>
+<h2 id="section-6">5. 개발 순서와 최소 학습 요구사항</h2>
+<p>개발은 <strong>보안 action 완성 → 서비스 경계(용량·예산·정산) → 게시판·후기 → M01/M02 + 마케팅 검사 → 회귀·통합 시험</strong> 순서입니다.</p>
 <p>기초 리뷰·답글 예제는 다음 순서만 유지합니다.</p>
 <ol>
 <li><strong>프로젝트:</strong> 빈 폴더의 <code>uv init</code> → <code>uv add &quot;fastapi[standard]&quot;</code> → 패키지 폴더 → <code>pyproject.toml</code>의 <code>entrypoint = &quot;app.main:app&quot;</code> 설정.</li>
@@ -249,7 +242,7 @@ LangSmith: 각 단계의 추적·합성 dataset 평가, 전송 전 기록 정보
 <p>완성 기준은 <code>uv run fastapi dev</code>, <code>/docs</code>·Postman의 세 API 호출, 등록 201·잘못된 입력 422·없는 리뷰 404, 저장 리뷰 기반 답글과 실제 서버 로그의 <code>MainThread</code> 확인입니다. <a href="../ohgi-review-server/README.md">독립 리뷰 예제</a>는 루트 접수 API와 구분합니다.</p>
 <p>심화는 <strong>별점 1~2 사과·공감 / 3 공감·개선 / 4~5 감사</strong>, 검사 완료 답글의 저장·조회, 별도 <code>def</code>+동기 client와 비동기 client의 비교입니다. 주력 M02는 비동기로 유지하며 어느 별점도 마케팅 검사를 생략하지 않습니다.</p>
 <p><code>.env</code>는 Git에 올리지 않습니다. 기초 학습에서는 구조를 직접 설명·작성하고 AI는 자료구조·문법·오류 이해에 보조적으로 사용합니다. 막히면 기존 <code>HOWTO-chap01.md</code>·<code>HOWTO-chap02.md</code>·<code>HOWTO-chap03.md</code>를 참고합니다.</p>
-<h2 id="section-8">8. 현재 MVP 실행</h2>
+<h2 id="section-7">6. 현재 MVP 실행</h2>
 <p>저장소 루트에서 실행합니다. 기존 프로젝트에서 <code>uv init</code>을 다시 하지 않습니다.</p>
 <pre><code class="language-powershell">uv sync --python 3.14
 $env:FAKE_LLM = &quot;true&quot;
@@ -260,17 +253,47 @@ uv run fastapi dev
 <pre><code class="language-powershell"># local 범위의 회귀 시험. 실제 NeMo 시험은 별도 환경으로 구분합니다.
 uv run pytest -q -m &quot;not nemo&quot;
 </code></pre>
-<p>실제 OpenAI 키·모델 접근·Llama·E5·memvid·LangSmith 연결은 별도 검증합니다. 로컬 L01/L02 전용 환경과 전체 시험 방법은 <a href="L01_L02_IMPLEMENTATION.md">구현 기록</a>에 있으며, 해당 미커밋 코드의 공개 반영 여부를 먼저 확인합니다.</p>
-<h2 id="section-9">9. 공부 자료와 검수 문서</h2>
+<p>실제 OpenAI 키·모델 접근은 별도 검증합니다.</p>
+<h2 id="section-8">7. RAG·검색 기능 분리</h2>
+<p>아래 기능은 <strong>리서치 multi-agent 검색 도구 저장소로 모아서 따로 완성</strong>합니다. 이 저장소에는 새로 추가하지 않습니다.</p>
 <ul>
-<li><a href="LEGAL_INTAKE_RAG_DESIGN_DARK_TABLET.pdf">30쪽 태블릿 다크 모드 공부 PDF</a></li>
-<li><a href="rag-basic-dark-tablet.html">다크 태블릿 기본안</a> · <a href="RAG_BASIC_DESIGN.md">Markdown</a></li>
-<li><a href="rag-architecture-dark-tablet.html">개발 전 구조 설계</a> · <a href="RAG_ARCHITECTURE_REVIEW.md">Markdown</a></li>
-
-<li><a href="SECURITY_MIGRATION_PLAN.md">전체 보안 이전 목표</a> · <a href="LEGAL_MARKETING_BOARD.md">마케팅 게시판 계약</a></li>
+<li>LangChain · LangGraph · LangSmith</li>
+<li>RAG · 임베딩(E5) · 벡터 검색 · memvid</li>
+<li>Llama 생성 어댑터, 합성 안내문 기반 검색 평가</li>
 </ul>
-<p>HTML은 내려받아 브라우저에서 엽니다. GitHub에서 바로 읽으려면 Markdown이나 PDF를 이용합니다. 현재 단계는 검수용 초안이며 Claude 검수를 이미 받았다는 뜻은 아닙니다.</p>
-<h2 id="section-10">10. 저장소 발전 순서</h2>
+<p>이전 대상 후보(경로는 이전 시점에 다시 확인):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>경로</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>앱 코드</td>
+<td><code>app/rag/</code></td>
+</tr>
+<tr>
+<td>실행 환경</td>
+<td><code>rag-runtime/</code></td>
+</tr>
+<tr>
+<td>스크립트</td>
+<td><code>scripts/</code> 중 E5·memvid·검색 평가 관련 파일</td>
+</tr>
+<tr>
+<td>자료·시험</td>
+<td><code>fixtures/rag/</code>, <code>tests/rag/</code>, <code>tests/test_rag_b03_b05.py</code></td>
+</tr>
+<tr>
+<td>문서</td>
+<td><code>docs/RAG_*.md</code>, <code>docs/EMBEDDING_RETRIEVAL_STUDY.md</code>, <code>docs/evidence/</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>이전이 끝나기 전까지 위 파일은 저장소에 남아 있지만 <strong>이 저장소의 완료 기준에 포함하지 않습니다.</strong> 이전 후 리서치 저장소에서 필요하면 보안 action을 재사용 모듈로 연결합니다.</p>
+<h2 id="section-9">8. 저장소 발전 순서</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -281,15 +304,19 @@ uv run pytest -q -m &quot;not nemo&quot;
 <tbody>
 <tr>
 <td>① 현재 <code>legal-intake-fastapi-lab</code></td>
-<td>FastAPI 단독에서 보안·검색·생성·마케팅 기능 검증</td>
+<td>FastAPI 단독에서 접수·보안·마케팅 기능 검증</td>
 </tr>
 <tr>
-<td>③ <code>langchain-rag-research-agent</code></td>
-<td>검증한 검색·보안 부품을 재사용 모듈로 분리</td>
+<td>③ <a href="https://github.com/ai-agent-orchestrator/langchain-rag-research-agent"><code>langchain-rag-research-agent</code></a> (구 python-memvid-guardrail)</td>
+<td>검증한 보안 부품을 재사용 모듈로 분리</td>
 </tr>
 <tr>
 <td>② <code>spring-fastapi-async-refactor</code></td>
 <td>Spring 인증·인가와 FastAPI AI 서비스 연결</td>
+</tr>
+<tr>
+<td>리서치 multi-agent 저장소</td>
+<td>LangChain·LangGraph·RAG 검색 도구를 따로 완성</td>
 </tr>
 <tr>
 <td>이후</td>
@@ -298,4 +325,8 @@ uv run pytest -q -m &quot;not nemo&quot;
 </tbody>
 </table></div>
 <p>① → ③ → ② 순서를 유지합니다. 이번에는 인증·인가·자동 외부 게시·일반 웹 검색·운영 DB·Redis/Celery/Kafka를 추가하지 않습니다. 기존 Java 서버와 DB도 수정하지 않습니다.</p>
+<h2 id="section-10">참고 문서</h2>
+<ul>
+<li><a href="LEGAL_MARKETING_BOARD.md">마케팅 게시판 계약</a></li>
+</ul>
 <footer class="bottom">현재 MVP·리뷰 참고본·후속 확장 설계의 구현 상태를 구분합니다.</footer></article></div></body></html>

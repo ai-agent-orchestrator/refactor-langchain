@@ -8,7 +8,7 @@
 <p><strong>추가 공부 자료:</strong> <a href="rag-basic-dark-tablet.html">LangChain·LangGraph·LangSmith·RAG 기본안</a> · <a href="rag-architecture-dark-tablet.html">개발 전 구조 설계</a>.</p>
 </blockquote>
 <p>비전공자를 위한 공부용 설명자료 · 2026-11-04</p>
-<p>최신 확장은 <strong>인증·인가를 제외한 AI 보안 전체의 FastAPI 이전</strong>입니다. <a href="security-migration.html">9개 action 전체 흐름과 다음 구현 목표</a> · <a href="SECURITY_MIGRATION_PLAN.md">설계 원문</a>을 함께 보세요. 기존 접수 MVP와 아직 구현하지 않은 보안 확장을 구분합니다.</p>
+<p>최신 확장은 <strong>인증·인가를 제외한 AI 보안 전체의 FastAPI 이전</strong>입니다. 기존 접수 MVP와 아직 구현하지 않은 보안 확장을 구분합니다.</p>
 <p>이 자료의 목표는 코드를 외우는 것이 아니라, <strong>질문 하나가 어디로 들어가서 어떤 검사를 거쳐 답변으로 돌아오는지 설명할 수 있게 되는 것</strong>입니다. 이미 Spring Boot에서 보았던 Controller, Service, DTO를 출발점으로 사용합니다. 낯선 용어는 역할을 먼저 이해하고 이름을 익히면 됩니다.</p>
 <p>현재 루트에는 <strong>Legal Intake MVP: 동기 접수 등록·조회 + 비동기 AI 안내</strong>를 구현하고 테스트 23개·실제 fake HTTP를 확인했습니다. <a href="RUN_MVP.md">MVP 실행 안내</a>를 먼저 보면 됩니다. NeMo·확장 21개 API는 아직 설계입니다. 별도 리뷰 참고본은 테스트 11개를 확인했고 실제 유료 OpenAI 연결은 미검증입니다.</p>
 <p>강사가 AI로 코드를 통째로 생성해 제출하지 말라고 안내했으므로 이 앱은 개인 복습용 AI 생성 참고본으로 표시했습니다. 직접 작성할 때 엔티티→저장소→DTO→예외→서비스→DI→라우터→main 순서로 따라가며 비교합니다. 실제 Uvicorn에서 동기 worker와 비동기 MainThread도 확인했지만, Postman 직접 실험과 유료 연결을 완료한 것으로 표시하지 않습니다.</p>
@@ -363,10 +363,6 @@ NeMo 흐름·서비스: 결과에 따라 계속하거나 중단
 <td>이 질문·후기·답변이 같은 요청에 속하는가? A와 B가 섞이지 않았나?</td>
 </tr>
 <tr>
-<td><code>check_session_risk</code></td>
-<td>이 실험 세션이 이미 반복 위험으로 차단되었나?</td>
-</tr>
-<tr>
 <td><code>check_input_policy</code></td>
 <td>위험한 일을 돕거나 내부 비밀을 요구하는 요청인가?</td>
 </tr>
@@ -390,15 +386,11 @@ NeMo 흐름·서비스: 결과에 따라 계속하거나 중단
 <td><code>check_marketing_response</code></td>
 <td>답변 초안에 보장·과장 표현이 있어 사람이 검토해야 하나?</td>
 </tr>
-<tr>
-<td><code>record_risk_event</code></td>
-<td>확정된 위험을 같은 요청에서 중복 없이 기록했나?</td>
-</tr>
 </tbody>
 </table></div>
 <p>보안 검사는 로그인과 역할이 다릅니다. 위 검사에 통과했다고 다른 사람의 게시물을 수정할 권한이 생기지 않습니다. 이번 실험에서는 로그인·권한 시스템 자체를 생략하므로 localhost와 합성 데이터 조건을 지킵니다. <code>sessionId</code>도 신분증이 아닙니다.</p>
-<p>추천안을 반영해 위 9개 action을 설계 범위로 확정했습니다. <strong>문맥 확인은 표가 붙은 주문서끼리 섞이지 않았는지 보는 일</strong>, <strong>admission은 지금 작업할 자리를 내주는 일</strong>로 생각하면 됩니다. 자리는 있지만 돈이 부족할 수도 있고, 돈은 충분하지만 자리가 없을 수도 있어 두 검사를 따로 둡니다.</p>
-<p>그래서 <code>자리 확보 → 비용 예약 → AI 호출 → 비용 정산 → 자리 반환</code> 순서입니다. 기다리는 동안 미리 돈을 묶지 않으려는 선택입니다. 취소가 나면 다음 검사 함수를 기다리지 않고 서비스의 finally에서 정리합니다. 자세한 이유와 예시는 <a href="async-security-explained.html">비동기 보안 설계 해설</a>에 있습니다. 모두 아직 구현 전 설계입니다.</p>
+<p>추천안을 반영해 위 action을 설계 범위로 확정했습니다. <strong>문맥 확인은 표가 붙은 주문서끼리 섞이지 않았는지 보는 일</strong>, <strong>admission은 지금 작업할 자리를 내주는 일</strong>로 생각하면 됩니다. 자리는 있지만 돈이 부족할 수도 있고, 돈은 충분하지만 자리가 없을 수도 있어 두 검사를 따로 둡니다.</p>
+<p>그래서 <code>자리 확보 → 비용 예약 → AI 호출 → 비용 정산 → 자리 반환</code> 순서입니다. 기다리는 동안 미리 돈을 묶지 않으려는 선택입니다. 취소가 나면 다음 검사 함수를 기다리지 않고 서비스의 finally에서 정리합니다. 모두 아직 구현 전 설계입니다.</p>
 <h3>action과 reasonCode를 혼동하지 않기</h3>
 <p>action은 검사하는 함수이고 <code>reasonCode</code>는 검사 결과의 사유를 설명하는 표식입니다.</p>
 <pre><code class="language-json">{

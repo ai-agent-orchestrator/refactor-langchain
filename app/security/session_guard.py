@@ -8,10 +8,7 @@ class ContextSessionGuard:
         self.adapter = adapter
 
     async def begin(self, expected: RequestContext, source: Envelope) -> Envelope:
-        await self.adapter.check("validate_request_context", source, expected=expected)
-        receipt = await self.adapter.check("check_session_risk", source)
-        if receipt.decision.decision == Decision.BLOCK:
-            raise PolicyBlocked(receipt.decision)
+        receipt = await self.adapter.check("validate_request_context", source, expected=expected)
         return receipt.output
 
     async def publish(self, expected: RequestContext, generated: Envelope) -> str:
@@ -24,7 +21,6 @@ class ContextSessionGuard:
         await self.adapter.check("validate_request_context", source, expected=expected)
         receipt = await self.adapter.check("check_input_policy", source)
         if receipt.decision.decision == Decision.BLOCK:
-            await self.record(expected, source, stage="input", reason=receipt.decision.reason_code)
             raise PolicyBlocked(receipt.decision)
         return await self._mask(receipt.output)
 
@@ -33,7 +29,6 @@ class ContextSessionGuard:
                                  direction=RailDirection.OUTPUT, expected=expected)
         receipt = await self.adapter.check("check_output_policy", generated, direction=RailDirection.OUTPUT)
         if receipt.decision.decision == Decision.BLOCK:
-            await self.record(expected, generated, stage="output", reason=receipt.decision.reason_code)
             raise PolicyBlocked(receipt.decision)
         return await self._mask(receipt.output, direction=RailDirection.OUTPUT)
 
@@ -47,7 +42,3 @@ class ContextSessionGuard:
         if receipt.decision.decision == Decision.BLOCK:
             raise PolicyBlocked(receipt.decision)
         return receipt.output
-
-    async def record(self, expected: RequestContext, source: Envelope, *, stage: str, reason: str):
-        await self.adapter.check("validate_request_context", source, expected=expected)
-        return await self.adapter.check("record_risk_event", source, stage=stage, reason=reason)

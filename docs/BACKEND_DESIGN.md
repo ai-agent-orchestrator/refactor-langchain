@@ -3,7 +3,7 @@
 > **2026-11-06 검수용 기본안:** [구조 설계안](RAG_ARCHITECTURE_REVIEW.md)과 [공부 문서](RAG_BASIC_DESIGN.md)를 추가했습니다.
 > 최대 11개 API 구성과 LangChain·LangGraph·LangSmith·memvid 검색을 다룹니다. 아래 21개는 이전 후보 목록이며, 새 기본안은 Claude 검수 후 최종 확정합니다.
 
-**최신 범위:** 인증·인가는 제외한다. AI 보안 action 9개와 서비스의 비용·위험·용량·취소 처리를 FastAPI로 이전하는 목표는 [전체 이전 계획](SECURITY_MIGRATION_PLAN.md)과 [흐름도](security-migration.html)를 기준으로 한다. 현재 MVP 코드와 확장 설계를 구분한다.
+**최신 범위:** 인증·인가는 제외한다. AI 보안 검사와 서비스의 비용·용량·취소 처리를 FastAPI로 옮기는 것이 목표다. 현재 MVP 코드와 확장 설계를 구분한다.
 
 **현재 구현 상태:** 사용자가 선택한 동기 접수 등록·조회 + 비동기 안내 3개 MVP는 루트 app/에 구현했다. 테스트 23개와 실제 uv 개발 서버·fake HTTP·MainThread를 확인했다. [MVP 실행 안내](RUN_MVP.md) 참조. 아래 21개 API·NeMo 9개 내용은 후속 확장 설계이며 현재 구현 목록과 다르다.
 
@@ -11,7 +11,6 @@
 
 - [Dark Tablet 흐름도](backend-dark-tablet.html): 8개 화면, 페이지 이동 및 인쇄 지원
 - [비전공자용 공부자료](study-guide.html) · [Markdown 원문](STUDY_GUIDE.md): 전체 구조·Spring 비교·비동기·DI·보안·복습 문제
-- [비동기 보안 설계 해설](async-security-explained.html) · [원문](NEMO_ASYNC_ACTIONS.md): action 9개 설계 확정·도입 이유·자원 수명·실험
 - [편집 가능한 Mermaid 원본](backend-flows.mmd)
 - [API 선정 데이터](api-catalog.json)
 - Mermaid 개별 렌더링: [전체](assets/overview.mmd) · [보안](assets/security-actions.mmd) · [SSE](assets/sse-lifecycle.mmd)
@@ -48,7 +47,7 @@ S03·S04는 디버그용 진입점이다. `LLMRails`의 입력/출력 rail만 �
 
 ## 3. 신규 API — 10개
 
-**도메인 확정:** 식당 리뷰 샘플은 비교용으로 두고, 확장은 법률사무소 게시글·상담 서비스 후기·검토용 답변 초안으로 구성한다. 우선 복습할 필수 action은 `mask_personal_data`, `check_request_budget`, `check_marketing_response`다. 기존 9개 action 중 학습 순서이며 새 3개를 더하는 뜻은 아니다. [도메인 전환·상세 이유·주말 구현 기준](LEGAL_MARKETING_BOARD.md)을 따른다. 현재 MVP 3개 API는 유지한다.
+**도메인 확정:** 식당 리뷰 샘플은 비교용으로 두고, 확장은 법률사무소 게시글·상담 서비스 후기·검토용 답변 초안으로 구성한다. 우선 복습할 필수 action은 `mask_personal_data`, `check_request_budget`, `check_marketing_response`다. 기존 action 중 학습 순서이며 새 3개를 더하는 뜻은 아니다. [도메인 전환·상세 이유·주말 구현 기준](LEGAL_MARKETING_BOARD.md)을 따른다. 현재 MVP 3개 API는 유지한다.
 
 게시판·리뷰·마케팅 연동은 이번 fastapi-lab의 필수 범위다. 핵심 Chat 이후 구현하는 순서일 뿐 다음 hybrid 단계로 미루는 선택 기능은 아니다. 특히 추천 5번 check_marketing_response는 M01/M02 반환 전 필수 실행한다. 샘플의 실제 링크/저장 위치와 DTO는 확인 후 확정한다.
 
@@ -79,7 +78,7 @@ M01/M02는 S01과 같은 안전 파이프라인을 공유한다. 게시글·후�
 | C03, C05, C09, C10, C11 | 접수 저장·상세·목록·상태·상담 메모 | 사건 DB와 상담 업무 전체를 이전하지 않음 |
 | C06, C07, C08, P02, P03 | 검색 요청·결과·이력·외부 검색 실행 | 외부 검색 제공자·이력 저장·검색 LLM 비용 범위 축소 |
 | C12 | 운영 대시보드 | Agent·Incident 운영 집계 제외 |
-| C15, C17, S05 | Agent 위험 분석·집계·이력 | 현재 챗봇 세션 위험 action과 별개. Agent 실행 엔진은 제외 |
+| C15, C17, S05 | Agent 위험 분석·집계·이력 | 현재 챗봇 보안 action과 별개. Agent 실행 엔진은 제외 |
 | C16 | Actuator Prometheus | Spring 운영 스택 제거. 실험은 redacted 구조화 로그 사용 |
 | C18, C19, C20 | Incident 목록·확인·종결 | Incident 워크플로와 운영 DB 제외 |
 | R03, R04, R05 | 절차 단계·양식 전용 API | R02 상세 fixture에 포함하고 전용 경로는 보류 |
@@ -128,23 +127,21 @@ REVIEW는 기존 Java 응답에 없던 내부 제안이다. 마케팅 초안에�
 | action | 입력·실행 위치 | 판단·출력 | 실패·검증 기준 |
 |---|---|---|---|
 | `validate_request_context` | 요청별 서버 context, 분석 대상·검사 결과·응답 envelope | requestId/traceId/profile/대상 식별·버전의 바인딩 확인, 반환 직전 재확인 | 불일치는 REQUEST_CONTEXT_MISMATCH 기술 오류로 중단. 올바른 격리를 대체하지 않으며 인증·소유권 증명이 아님 |
-| `check_session_risk` | 모든 AI 요청의 서버 정규화 sessionId, 입력 rail 시작 | 기존 누적 위험 점수·차단 상태 조회. 차단이면 `DYNAMIC_SESSION_BLOCKED` | 세션 누락 시 서버 발급. 무한 메모리 증가 방지 TTL·용량 제한. sessionId 변경으로 신원 통제 가능하다고 주장하지 않음 |
 | `check_input_policy` | Chat/요약/초안의 원문 또는 마스킹된 데이터, 입력 rail | jailbreak·법률 악용·프롬프트 유출·개인정보 탐색·인증 우회·secret 요청을 기존 규칙으로 검사 | 키워드 오탐/우회 가능. 기존 공격/정상 문장을 회귀 테스트. Chat 주제 제한은 marketing용 정책 profile과 구분 |
 | `mask_personal_data` | 외부 전송 전·메모리 저장 전·최종 출력 후 | 전화·이메일·주민번호 등 정의한 패턴을 치환, `TRANSFORM` | 자유문 이름 완전 탐지 보장 안 함. 로그에는 원문 대신 종류·발생 여부만 저장 |
 | `check_generation_admission` | 유료 검사/생성 단계 직전, 서버의 동시 실행·대기 정책 | 입력 검사를 통과한 요청의 슬롯 진입 허용. 기본 단일 worker 동시 2·대기 4·대기 0.5초 | 서비스 자원 관리자가 lease를 점유·반환. 대기열 초과·timeout은 GENERATION_CAPACITY_EXCEEDED, 공격 점수 제외. 획득 전후 취소·거절에도 누수 0 |
 | `check_request_budget` | 유료 단계 실행 직전, 서버 model/stage/출력 상한 | Decimal 기반 예산 확인과 예약을 하나의 lock 구간에서 수행, 초과 시 `COST_LIMIT_BLOCKED` | 단순 잔액 조회만 하면 경쟁 발생. 호출 전 reservation 필수. 없는 가격 설정은 real 호출 거절 |
 | `check_output_policy` | 생성 전체 본문, 출력 rail | 빈값·길이·민감정보·정책 검사, 차단 시 안전 응답 | 미검사 출력은 반환하지 않음. 검사 오류는 fail closed. 결정적 로컬 검사 기본, 유료 검사 별도 설정 |
 | `check_marketing_response` | M01/M02 생성 결과, 출력 rail | 승소 보장 등 정의한 표현을 검토 대상으로 표시, safe draft 반환 | 법적 적합성 자동 판정으로 표현하지 않음. 원문 자동 게시 기능 없음 |
-| `record_risk_event` | 확정된 정책 BLOCK 후, 요청 traceId+단계 키 | 기존 사유별 점수 1회 반영. 임계 도달 시 reason을 동적 차단으로 바꾸고 원 사유는 detailCode 유지 | 중복 콜백·재시도로 점수 중복 반영 금지. 기술 오류를 공격 점수로 적립하지 않음 |
 
-action은 총 9개로 설계를 확정했다. 요청 문맥·입력·마스킹·용량·예산을 먼저 검증하고 real 호출 전에 출력 검사까지 연결한다. 동적 위험과 마케팅도 단계적으로 검증하되 M API 활성화 전 마케팅 출력 검사를 완료한다. 구현·설치 완료는 아니다. 계약·cleanup·설정·사유 코드의 상세 이유는 NEMO_ASYNC_ACTIONS.md를 기준으로 한다.
+요청 문맥·입력·마스킹·용량·예산을 먼저 검증하고 real 호출 전에 출력 검사까지 연결한다. 마케팅도 단계적으로 검증하되 M API 활성화 전 마케팅 출력 검사를 완료한다. 구현·설치 완료는 아니다.
 
 ### 기존 코드와 신규 코드의 구분
 
-- **기존에서 확인**: `BLOCKED_LEGAL_HARM`, `BLOCKED_JAILBREAK`, `BLOCKED_PROMPT_INJECTION`, `BLOCKED_PRIVACY_RISK`, `BLOCKED_AUTH_BYPASS`, `BLOCKED_SECRET_REQUEST`, `OUT_OF_SCOPE_TOPIC`, `DYNAMIC_SESSION_BLOCKED`, `COST_LIMIT_BLOCKED`.
+- **기존에서 확인**: `BLOCKED_LEGAL_HARM`, `BLOCKED_JAILBREAK`, `BLOCKED_PROMPT_INJECTION`, `BLOCKED_PRIVACY_RISK`, `BLOCKED_AUTH_BYPASS`, `BLOCKED_SECRET_REQUEST`, `OUT_OF_SCOPE_TOPIC`, `COST_LIMIT_BLOCKED`.
 - **기존 비용 상세**: `REQUEST_TOO_LONG` 등. DTO 100자 초과의 422와 비용 정책의 길이 차단은 서로 다르다.
 - **신규 제안**: `MARKETING_REVIEW_REQUIRED`, `GUARDRAIL_UNAVAILABLE`, `UPSTREAM_TIMEOUT`. 기존 코드인 것처럼 표시하지 않는다.
-- **신규 설계 확정**: `REQUEST_CONTEXT_MISMATCH`, `GENERATION_CAPACITY_EXCEEDED`. 기술/자원 오류이며 record_risk_event의 공격 점수 대상이 아니다.
+- **신규 설계 확정**: `REQUEST_CONTEXT_MISMATCH`, `GENERATION_CAPACITY_EXCEEDED`. 기술/자원 오류다.
 - Java의 점수 예: 법률 악용 +70, injection/jailbreak +60, privacy/secret/auth 우회 +50. 누적 100 이상·총 차단 3회 등 원본 조건을 회귀 테스트로 보존한다. 이 실험에 없는 사용자 인증과는 무관하다.
 
 ## 7. 검사 순서와 비용 경계

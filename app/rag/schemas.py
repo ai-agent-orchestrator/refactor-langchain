@@ -42,10 +42,10 @@ class RetrievalResult:
 
 
 class RetrievedMaterialPolicy(Protocol):
-    """B03+ only: input patterns with profile=retrieved, not user-risk scoring.
+    """B03+ only: input patterns with profile=retrieved, not user scoring.
 
     check_retrieved_material(chunk) returns a decision. The future caller excludes
-    and audits only BLOCK chunks, never calls record_risk_event, and returns EMPTY
+    and audits only BLOCK chunks, and returns EMPTY
     if all chunks are excluded. This protocol has no executable policy yet.
     """
 

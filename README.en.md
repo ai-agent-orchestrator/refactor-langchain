@@ -1,6 +1,6 @@
 # Legal Intake FastAPI Lab
 
-A public FastAPI project for consultation preparation and legal marketing drafts. The required scope of this repository is **the existing intake/guidance Python actions, nine security actions, and legal-marketing hardening**. The app is capped at **11 HTTP operations**, including the existing MVP.
+A public FastAPI project for consultation preparation and legal marketing drafts. The required scope of this repository is **the existing intake/guidance Python actions, basic security checks, and legal-marketing hardening**. The app is capped at **11 HTTP operations**, including the existing MVP.
 
 LangChain, LangGraph, LangSmith, RAG, embeddings, vector search and memvid are **not required here**; they are completed separately in the research multi-agent search-tool repository. (See [7. RAG and search separation](#7-rag-and-search-separation).)
 
@@ -11,7 +11,7 @@ LangChain, LangGraph, LangSmith, RAG, embeddings, vector search and memvid are *
 | Area | In scope | Out of scope (moved to the research repo) |
 |---|---|---|
 | Intake/guidance | Create/retrieve intake, async guidance from stored facts | Retrieval-grounded guidance generation |
-| Security | All nine security actions plus capacity, budget and settlement handling | RAG document inspection and evidence gating |
+| Security | Input/output policy, PII masking plus capacity, budget and settlement handling | RAG document inspection and evidence gating |
 | Marketing | Posts, reviews, M01 summary, M02 reply draft, `check_marketing_response` | Marketing drafts using retrieval results |
 | Retrieval/generation | Existing OpenAI async adapter and fake client | LangChain, LangGraph, LangSmith, E5, memvid, Llama |
 
@@ -22,15 +22,15 @@ LangChain, LangGraph, LangSmith, RAG, embeddings, vector search and memvid are *
 | Area | Status |
 |---|---|
 | Root MVP | Three APIs: synchronous create/retrieve and asynchronous guidance; 23 original tests |
-| Selected foundation `4fcc698` | Decision DTOs, immutable context, admission manager, budget ledger, risk store |
-| L01 NeMo wrapper / L02 context and session risk | Security input-action foundation implemented; real NeMo tests are run separately ([record](docs/L01_L02_IMPLEMENTATION.md)) |
-| Nine security actions | All nine implemented and integrated on `feat/marketing-actions`, including the standalone marketing core and thin adapter. [Status and limitations](docs/MARKETING_IMPLEMENTATION_2026-11-09.md) |
+| Selected foundation `4fcc698` | Decision DTOs, immutable context, admission manager, budget ledger |
+| L01 NeMo wrapper / L02 request context | Security input-action foundation implemented; real NeMo tests are run separately |
+| Security actions | Implemented and integrated on `feat/marketing-actions`, including the standalone marketing core and thin adapter. [Status and limitations](docs/MARKETING_IMPLEMENTATION_2026-11-09.md) |
 | Marketing board and M01/M02 | Connected to the 11-operation serving app. Only checked, masked drafts are returned/stored; no external publishing |
 | RAG/search code | Still in the repository but out of scope here; to be moved to the research repo |
 
 Defined phone, email and national-ID patterns are masked before storage. Guidance rechecks and masks stored input before provider transmission, then inspects the complete output, masks it and validates context before returning. Registration policy blocks return HTTP 200 with `blocked=true` without saving. Registration and guidance accept an optional `X-Session-ID` grouping key, which is not authentication. Normal response shapes and the existing three APIs remain unchanged.
 
-Security/marketing regression passed **214 local cases on Python 3.14 and 285 cases including real NeMo on Python 3.12**, excluding RAG tests. Standalone policy cores use only the standard library and pass isolated file-import tests. Existing RAG failures were neither fixed nor rerun here; this is not a full-repository pass. Real NeMo with a fake provider is distinct from paid live generation. [Implementation, logs and masking measurements](docs/MARKETING_IMPLEMENTATION_2026-11-09.md).
+Security/marketing regression passed **the local test range (real NeMo tests run separately)**, excluding RAG tests. Standalone policy cores use only the standard library and pass isolated file-import tests. Existing RAG failures were neither fixed nor rerun here; this is not a full-repository pass. Real NeMo with a fake provider is distinct from paid live generation. [Implementation, logs and masking measurements](docs/MARKETING_IMPLEMENTATION_2026-11-09.md).
 
 Keep recovery branch `wip/codex-legal-snapshot` separate from `main`.
 
@@ -44,21 +44,19 @@ Keep recovery branch `wip/codex-legal-snapshot` separate from `main`.
 
 In-memory records disappear on restart. Fake/mock tests and real provider verification are recorded separately.
 
-## 3. All nine security actions are required
+## 3. Security actions
 
 | Action | Responsibility |
 |---|---|
 | `validate_request_context` | Bind request, snapshot and response |
-| `check_session_risk` | Inspect accumulated risk and existing session blocks |
 | `check_input_policy` | Legal abuse, jailbreak, injection, secrets and privacy checks |
 | `mask_personal_data` | Defined PII transformations before storage/transmission/publication |
 | `check_generation_admission` | Bounded concurrency, waiting capacity and timeout |
 | `check_request_budget` | Atomic budget check and reservation |
 | `check_output_policy` | Inspect the complete output |
 | `check_marketing_response` | Flag guarantee/exaggeration wording for human review |
-| `record_risk_event` | Record confirmed policy blocks without duplication |
 
-The service owns capacity acquisition, budget reservation, calling, settlement and release, including timeout/cancellation cleanup. All nine actions are integrated at their applicable boundaries. Marketing uses full-output policy checking, marketing review, final masking and context validation. Paid live-provider calls remain unverified.
+The service owns capacity acquisition, budget reservation, calling, settlement and release, including timeout/cancellation cleanup. The actions are integrated at their applicable boundaries. Marketing uses full-output policy checking, marketing review, final masking and context validation. Paid live-provider calls remain unverified.
 
 ### Marketing hardening: `check_marketing_response`
 
@@ -66,7 +64,7 @@ The service owns capacity acquisition, budget reservation, calling, settlement a
 
 Test normal wording, guarantees, negated/quoted claims, PII and checker failures, including mixed-negation bypass cases. Running the sample does not establish completion of AI security integration.
 
-Internal decisions are `ALLOW/BLOCK/TRANSFORM/REVIEW`; reasons are `reasonCode/detailCode`. Distinguish existing `COST_LIMIT_BLOCKED` and `DYNAMIC_SESSION_BLOCKED` from new proposals. Do not claim complete PII coverage or automated legal-advertising compliance.
+Internal decisions are `ALLOW/BLOCK/TRANSFORM/REVIEW`; reasons are `reasonCode/detailCode`. Distinguish existing `COST_LIMIT_BLOCKED` from new proposals. Do not claim complete PII coverage or automated legal-advertising compliance.
 
 ## 4. At most 11 application APIs
 
@@ -85,7 +83,7 @@ The older 21-API design is a historical candidate list. Do not add independent c
 
 ## 5. Development order and learning baseline
 
-Order: **finish the nine security actions → service boundaries (capacity, budget, settlement) → posts/reviews → M01/M02 with marketing checks → regression and integration tests.**
+Order: **finish the security actions → service boundaries (capacity, budget, settlement) → posts/reviews → M01/M02 with marketing checks → regression and integration tests.**
 
 Keep the foundational review/reply example brief:
 
@@ -116,7 +114,7 @@ Swagger: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 uv run pytest -q -m "not nemo"
 ```
 
-Verify real OpenAI credentials and model access separately. The [L01/L02 record](docs/L01_L02_IMPLEMENTATION.md) describes the dedicated security runtime and full test procedure.
+Verify real OpenAI credentials and model access separately.
 
 ## 7. RAG and search separation
 
@@ -152,5 +150,4 @@ Keep ① → ③ → ②. Authentication/authorization, automatic publishing, ge
 
 ## References
 
-- [Security migration target](docs/SECURITY_MIGRATION_PLAN.md) · [Marketing board contract](docs/LEGAL_MARKETING_BOARD.md)
-- [Local L01/L02 scope and verification record](docs/L01_L02_IMPLEMENTATION.md)
+- [Marketing board contract](docs/LEGAL_MARKETING_BOARD.md)

@@ -8,8 +8,7 @@ from app.core.config import Settings, get_settings
 from app.core.exceptions import register_exception_handlers
 from app.repositories.intake_repository import IntakeRepository
 from app.routers.intake_router import router
-from app.security.risk_store import RiskStore
-from app.security.session_actions import SessionRiskActions
+from app.security.session_actions import ContextActions
 from app.security.session_guard import ContextSessionGuard
 from app.security.nemo_adapter import NemoAdapter
 from app.security.policy_actions import policy_registry
@@ -25,17 +24,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(application: FastAPI):
         config = settings if settings is not None else get_settings()
-        risk = RiskStore(config.risk_ttl_seconds, config.risk_max_sessions, config.risk_block_threshold)
         admission = AdmissionManager(config.generation_concurrent, config.generation_waiters,
                                      config.generation_wait_seconds)
         budget = BudgetStore(config.budget_limit_usd)
-        adapter = NemoAdapter({**SessionRiskActions(risk).registry(), **policy_registry(), **marketing_registry(),
+        adapter = NemoAdapter({**ContextActions().registry(), **policy_registry(), **marketing_registry(),
                                **ResourceActions(admission, budget).registry()}, config.guardrail_backend)
         application.state.admission = admission
         application.state.budget_store = budget
         application.state.paid_calls = PaidCallService(adapter, admission, budget,
             config.generation_reservation_usd, config.generation_timeout_seconds)
-        application.state.risk_store = risk
         application.state.session_guard = ContextSessionGuard(adapter)
         application.state.intake_repository = IntakeRepository()
         application.state.board_store = BoardStore()

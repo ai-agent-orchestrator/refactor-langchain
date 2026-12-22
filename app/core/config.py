@@ -20,9 +20,6 @@ class Settings(BaseSettings):
     openai_timeout_seconds: float = Field(default=30, gt=0)
     openai_max_output_tokens: int = Field(default=600, gt=0)
     guardrail_backend: Literal["local", "nemo"] = "local"
-    risk_ttl_seconds: float = Field(default=1800, gt=0)
-    risk_max_sessions: int = Field(default=1000, ge=1)
-    risk_block_threshold: int = Field(default=3, ge=1)
     generation_concurrent: int = Field(default=2, ge=1)
     generation_waiters: int = Field(default=4, ge=0)
     generation_wait_seconds: float = Field(default=0.5, gt=0, allow_inf_nan=False)
